@@ -2,10 +2,10 @@
 ## MSM Construction: Theory and best practices
 
 This will complement the pyEMMA tutorials and some things covered there will not be covered here
-Before starting please look at the pyEMMA tutorials at:
+Before starting please look at the pyEMMA tutorials at:  
 [http://emma-project.org/latest/tutorial.html](http://emma-project.org/latest/tutorial.html)
 
-opinions which are not yet strongly supported by the literature or antidotal evidence will be marked by initials
+opinions which are not yet strongly supported by the literature or antidotal evidence will be marked by initials  
 JGP - Jason G. Pattis
 
 # Outline
