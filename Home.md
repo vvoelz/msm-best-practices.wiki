@@ -10,10 +10,10 @@ JGP - Jason G. Pattis
 
 # Outline
 1. Introduction
-* MSM's What are they?
-* MSM's What are the benefits
-* MSM construction: an overview
-* python basics and tricks to make things easier
+   - MSM's What are they?
+   - MSM's What are the benefits
+   - MSM construction: an overview
+   - python basics and tricks to make things easier
 2. Featurization
 * Common choices for folding or conformational change
 * Common choices for binding
