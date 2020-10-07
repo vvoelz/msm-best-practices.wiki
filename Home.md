@@ -16,7 +16,7 @@ JGP - Jason G. Pattis
 2. Featurization
 * Common choices for folding or conformational change
 * Common choices for binding
-* Finding and counting binding events
+* Finding and counting binding events  
 2.5. Feature reduction
 3. Feature Selection
 4. Dimensionality reduction
