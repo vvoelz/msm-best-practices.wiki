@@ -8,7 +8,7 @@ Before starting please look at the pyEMMA tutorials at:
 opinions which are not yet strongly supported by the literature or antidotal evidence will be marked by initials
 JGP - Jason G. Pattis
 
-#Outline
+# Outline
 1. Introduction
 *MSM's What are they?
 *MSM's What are the benefits
