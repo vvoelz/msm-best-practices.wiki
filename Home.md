@@ -1,5 +1,5 @@
 # Welcome to the msm-best-practices wiki!
-# MSM Construction: Theory and best practices
+## MSM Construction: Theory and best practices
 
 This will complement the pyEMMA tutorials and some things covered there will not be covered here
 Before starting please look at the pyEMMA tutorials at:
