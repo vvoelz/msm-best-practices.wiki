@@ -10,21 +10,22 @@ JGP - Jason G. Pattis
 
 # Outline
 1. Introduction
-*MSM's What are they?
-*MSM's What are the benefits
-*MSM construction: an overview
+* MSM's What are they?
+* MSM's What are the benefits
+* MSM construction: an overview
+* python basics and tricks to make things easier
 2. Featurization
 * Common choices for folding or conformational change
 * Common choices for binding
 * Finding and counting binding events  
-2.5. Feature reduction
-3. Feature Selection
-4. Dimensionality reduction
+3. Feature reduction
+4. Feature Selection
+5. Dimensionality reduction
 * How many tica components should I use?
 * Eigenvector scaling
 * Other options
-5. Clustering
+6. Clustering
 * Statistical error vs discretion error
-6. MSM construction
+7. MSM construction
 
 *
