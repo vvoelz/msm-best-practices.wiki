@@ -10,7 +10,7 @@ JGP - Jason G. Pattis
 
 # Outline
 1. Introduction
-  *MSM's What are they?
+*MSM's What are they?
 *MSM's What are the benefits
 *MSM construction: an overview
 2. Featurization
