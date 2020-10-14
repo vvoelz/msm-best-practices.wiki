@@ -51,5 +51,13 @@ JGP - Jason G. Pattis
 5. Lumping
 6. Observables, transition pathways, metastable sets
 
+#Featurization
+   * Definition - Internal coordinates used to measure conformational change of interest
+   * Why not use raw Cartesian coordinates?
+      * Large errors can be caused by poor alignment of raw coordinates
+      * It’s extremely difficult to capture both a global and local conformational change at the same time; you must align to one or the other
+         * Especially true on larger conformational changes like folding
+
+
 
 
