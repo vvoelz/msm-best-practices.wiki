@@ -33,6 +33,7 @@ JGP - Jason G. Pattis
 # Introduction
 ## Markov State Models: what are they?
    * A model for dynamics of a system using probabilistic jumps between a set of conformational states, where each jump only depends on where you are now and not where you have been 
+![msm network](/msm-best-practices/images_for_wiki/intro/ntl9_network_voelz.png)
 
 ## Markov State Models: what are the benefits?
    * Allows you to combine large numbers of simulations into one model (large numbers of trajectories are a more efficient way to sample compared to a single trajectory)   
