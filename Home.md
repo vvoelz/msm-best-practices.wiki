@@ -58,6 +58,9 @@ JGP - Jason G. Pattis
       * It’s extremely difficult to capture both a global and local conformational change at the same time; you must align to one or the other
          * Especially true on larger conformational changes like folding
 
-
+## Featurization: Common choices for folding or conformational change
+   * Pairwise distances between alpha and beta carbons
+      * Including beta carbons captures parallel to antiparallel beta sheet transitions
+      * Downside – pairwise distances gives an unusably large number of features on larger proteins
 
 
