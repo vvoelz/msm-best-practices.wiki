@@ -54,6 +54,12 @@ JGP - Jason G. Pattis
 5. Lumping
 6. Observables, transition pathways, metastable sets
 
+![steps](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/steps_traj_to_msm_husic.png)   
+*Going from trajectories to observables, Husic and Pande. JACS. 2018*   
+
+![funnel](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/steps_funnel.png)   
+*Typical steps of determining a MSM state, Harrigon et al. Biophysical Journal. 2017*
+
 # Featurization
    * Definition - Internal coordinates used to measure conformational change of interest
    * Why not use raw Cartesian coordinates?
