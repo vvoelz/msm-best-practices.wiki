@@ -58,7 +58,13 @@ JGP - Jason G. Pattis
 *Going from trajectories to observables, Husic and Pande. JACS. 2018*   
 
 ![funnel](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/steps_funnel.png)   
-*Typical steps of determining a MSM state, Harrigon et al. Biophysical Journal. 2017*
+*Typical steps of determining a MSM state; which in general should help you funnel down to one state label, reducing the descriptors used to quantify the conformational change at each step, Harrigon et al. Biophysical Journal. 2017*
+
+## python basics and tricks to make things easier
+
+### loading folding@home trajectories into python
+
+### Using dictionaries to label trajectories 
 
 # Featurization
    * Definition - Internal coordinates used to measure conformational change of interest
@@ -66,6 +72,15 @@ JGP - Jason G. Pattis
       * Large errors can be caused by poor alignment of raw coordinates
       * It’s extremely difficult to capture both a global and local conformational change at the same time; you must align to one or the other
          * Especially true on larger conformational changes like folding
+
+```python
+import pyemma.coordinates as coor
+
+feat = coor.featurizer(pdb)
+CA_CB = feat.select(f'name == CA or name == CB')
+feat.add_distances(feat.pairs(CA_CB, excluded_neighbors=3))
+dist_data = coor.source(files, features=feat)
+```
 
 ## Featurization: Common choices for folding or conformational change
    * Pairwise distances between alpha and beta carbons
