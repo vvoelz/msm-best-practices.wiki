@@ -30,7 +30,13 @@ JGP - Jason G. Pattis
 6. Clustering
    * Statistical error vs discretion error
 7. MSM construction
-
+8. lumping
+9. Measuring uncertainty in observables
+   * bootstrapping
+   * Bayesian MSMs
+10. Advanced topics
+   * Hidden Markov models
+   * TRAM
 
 
 # Introduction
@@ -202,7 +208,7 @@ On a workstation with 128 GB of RAM I will crash due to lack of memory at ~ 9000
 Large number of features is also harder to interpret   
 Reducing the number of features before TICA may be necessary
 but how should we do it?
-   * Using a distance cutoff can reduce features
+   * Using a distance cutoff
       * eg. distances that at no point in the trajectory come within 10 Å are filtered out (shown in Featurization: Common choices for folding or conformational change)   
          * This has worked really well for me (JGP)
          * 10 - 12 Å is really conservative, things that even come close to being a contact are included
@@ -223,15 +229,17 @@ but how should we do it?
       * I tested this on pentapeptide and it worked well to capture the top tica component but the information from the other tica components was lost (measured by VAMP score) (JGP)
       * Paper: Pavan Ravindra, Zachary Smith, and  Pratyush Tiwary. "Automatic mutual information noise omission (AMINO): generating order parameters for molecular systems" Molecular Systems Design & Engineering. 2020. [https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract](https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract)
       * Code: [https://github.com/tiwarylab/amino](https://github.com/tiwarylab/amino)
+![amino image](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/amino_on_but.png)
    * Hierarchical TICA   
       * splitting your protein into domains or regions, doing tica separately on the features of each individual domain and on the features connecting domains, then do tica on the top tica components from these tica calculations
       * Has been shown to retain a very high percentage of kinitic variance
       * interpreting the motion represented by layers of tica will be very difficult (this is a large disadvantage in my opinion JGP)
       * Paper: Guillermo Pérez-Hernández and Frank Noé. "Hierarchical Time-Lagged Independent Component Analysis: Computing Slow Modes and Reaction Coordinates for Large Molecular Systems" JCTC. 2016 [https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738](https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738)
-
-
+![htica image](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/hTICA.png)
 
 # Feature Selection
+The variational principal found that when accounting for noise using cross validation their was an upper bound to the timescales predicted by tica, vamp dimensionality reduction, and MSMs.
+
 
 # Dimensionality Reduction
 
