@@ -141,6 +141,8 @@ skip5_trj = coor.source(files, features=feat_skip5, stride=2)
 ```
 
    * Distance between every 3rd ligand heavy atom and all alpha carbons within X nm of ligand bound pose
+      * captures motions in active site with higher resultion
+      * may miss conformational changes far from binding site
 
 ```python
 import mdtraj as md
@@ -185,4 +187,22 @@ exrmsd_feat1.add_custom_func(external_rmsd, 1, b_gro, atom_indices=ligand_indice
                              alignment_indices=exrmsd_feat1.select_Backbone())
 exrmsd_trj = coor.load(files, features=exrmsd_feat1, stride=10)
 ```
+# Feature Reduction
 
+# Feature Selection
+
+# Dimensionality Reduction
+
+## Tica
+
+## VAMP
+
+## Other options
+
+## How many tica components should I use
+
+## Eigenvector scaling
+
+## What tica lag time should I use?
+
+# Clustering
