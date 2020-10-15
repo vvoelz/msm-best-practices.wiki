@@ -92,6 +92,7 @@ example of Pairwise distances between alpha and beta carbons
 ```python
 import pyemma.coordinates as coor
 
+pdb = 'my_starting_frame.pdb' # can also be .gro or anything else mdtraj will read
 feat = coor.featurizer(pdb)
 CA_CB = feat.select(f'name == CA or name == CB')
 feat.add_distances(feat.pairs(CA_CB, excluded_neighbors=3))
