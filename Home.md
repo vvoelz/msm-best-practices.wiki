@@ -221,7 +221,7 @@ but how should we do it?
          * you may miss alosteric connections between your area of interest and distant areas of the protein
    * Laplacian score
       * Laplacian score and genetic algorithm may be a better method for filtering distances
-      * code uses msmbuilder and gmrq score, could be updated to pyemma with vamp-2 score on VAMP dimensionality reduction
+      * code uses msmbuilder and gmrq score on MSM, could be updated to pyemma with vamp-2 score on VAMP dimensionality reduction
       * paper: Anu George, Madhura Purnaprajna, Prashanth Athri​. "Laplacian score and genetic algorithm based automatic feature selection for Markov State Models in adaptive sampling based molecular dynamics" PeerJ Physical Chemistry. 2020. [https://peerj.com/articles/pchem-9/](https://peerj.com/articles/pchem-9/)
       * code: [https://github.com/anuginu/MSM_latest](https://github.com/anuginu/MSM_latest)
    * AMINO
