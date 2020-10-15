@@ -21,9 +21,12 @@ JGP - Jason G. Pattis
 3. Feature reduction
 4. Feature Selection
 5. Dimensionality reduction
+   * TICA
+   * VAMP
+   * Other options
    * How many tica components should I use?
    * Eigenvector scaling
-   * Other options
+   * What tica lag time should I use?
 6. Clustering
    * Statistical error vs discretion error
 7. MSM construction
