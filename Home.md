@@ -223,11 +223,11 @@ but how should we do it?
       * I tested this on pentapeptide and it worked well to capture the top tica component but the information from the other tica components was lost (measured by VAMP score) (JGP)
       * Paper: Pavan Ravindra, Zachary Smith, and  Pratyush Tiwary. "Automatic mutual information noise omission (AMINO): generating order parameters for molecular systems" Molecular Systems Design & Engineering. 2020. [https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract](https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract)
       * Code: [https://github.com/tiwarylab/amino](https://github.com/tiwarylab/amino)
-   * Hierarchical TICA
-         * splitting your protein into domains or regions, doing tica separately on the features of each individual domain and on the features connecting domains, then do tica on the top tica components from these tica calculations
-         * Has been shown to retain a very high percentage of kinitic variance
-         * interpreting the motion represented by layers of tica will be very difficult (this is a large disadvantage in my opinion JGP)
-         * Paper: Guillermo Pérez-Hernández and Frank Noé. "Hierarchical Time-Lagged Independent Component Analysis: Computing Slow Modes and Reaction Coordinates for Large Molecular Systems" JCTC. 2016 [https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738](https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738)
+   * Hierarchical TICA   
+      * splitting your protein into domains or regions, doing tica separately on the features of each individual domain and on the features connecting domains, then do tica on the top tica components from these tica calculations
+      * Has been shown to retain a very high percentage of kinitic variance
+      * interpreting the motion represented by layers of tica will be very difficult (this is a large disadvantage in my opinion JGP)
+      * Paper: Guillermo Pérez-Hernández and Frank Noé. "Hierarchical Time-Lagged Independent Component Analysis: Computing Slow Modes and Reaction Coordinates for Large Molecular Systems" JCTC. 2016 [https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738](https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738)
 
 
 
