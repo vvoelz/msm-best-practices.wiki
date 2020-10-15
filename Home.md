@@ -230,7 +230,7 @@ but how should we do it?
       * I tested this on pentapeptide and it worked well to capture the top tica component but the information from the other tica components was lost (measured by VAMP score) (JGP)
       * Paper: Pavan Ravindra, Zachary Smith, and  Pratyush Tiwary. "Automatic mutual information noise omission (AMINO): generating order parameters for molecular systems" Molecular Systems Design & Engineering. 2020. [https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract](https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract)
       * Code: [https://github.com/tiwarylab/amino](https://github.com/tiwarylab/amino)
-<img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/amino_on_but.png" width="500">   
+<img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/amino_on_but.png" width="350">   
 
    * Hierarchical TICA   
       * splitting your protein into domains or regions, doing tica separately on the features of each individual domain and on the features connecting domains, then do tica on the top tica components from these tica calculations
@@ -240,8 +240,15 @@ but how should we do it?
 ![htica image](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/hTICA.png)
 
 # Feature Selection
-The variational principal found that when accounting for noise using cross validation their was an upper bound to the timescales predicted by tica, vamp dimensionality reduction, and MSMs.
+The variational principal found that when accounting for noise using cross validation there was an upper bound to the timescales predicted by tica, vamp dimensionality reduction, and MSMs. This means that choices predicting slower timescales better approximate the true processes
 
+Frank Noé and Feliks Nüske "A Variational Approach to Modeling Slow Processes in Stochastic Dynamical Systems" Multiscale Model. Simul. 2013. [https://doi.org/10.1137/110858616](https://doi.org/10.1137/110858616)
+
+Feliks Nüske, Bettina G. Keller*, Guillermo Pérez-Hernández, Antonia S. J. S. Mey, and Frank Noé. "Variational Approach to Molecular Kinetics" J. Chem. Theory Comput. 2014. [https://pubs.acs.org/doi/abs/10.1021/ct4009156](https://pubs.acs.org/doi/abs/10.1021/ct4009156)
+
+![upper bound](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_selection/upper_bound.png)
+
+This has lead to the GMRQ score and the VAMP-2 score
 
 # Dimensionality Reduction
 
