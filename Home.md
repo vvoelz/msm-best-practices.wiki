@@ -156,7 +156,7 @@ skip5_trj = coor.source(files, features=feat_skip5, stride=2)
 ```
 
    * Distance between every 3rd ligand heavy atom and all alpha carbons within X nm of ligand bound pose
-      * captures motions in active site with higher resultion
+      * captures motions in binding site with higher resolution
       * may miss conformational changes far from binding site
 
 ```python
