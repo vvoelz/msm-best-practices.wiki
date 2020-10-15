@@ -225,12 +225,11 @@ but how should we do it?
       * paper: Anu George, Madhura Purnaprajna, Prashanth Athri​. "Laplacian score and genetic algorithm based automatic feature selection for Markov State Models in adaptive sampling based molecular dynamics" PeerJ Physical Chemistry. 2020. [https://peerj.com/articles/pchem-9/](https://peerj.com/articles/pchem-9/)
       * code: [https://github.com/anuginu/MSM_latest](https://github.com/anuginu/MSM_latest)
    * AMINO
-      * The idea here is that not all features carry significantly different information, and with an appropriate distance function, we can identify groups of features carrying similar information
-      *  Select a single feature from each cluster
+      * The idea here is that not all features carry significantly different information, and with an appropriate distance function, we can identify groups of features carrying similar information, then select a single feature from each cluster
       * I tested this on pentapeptide and it worked well to capture the top tica component but the information from the other tica components was lost (measured by VAMP score) (JGP)
       * Paper: Pavan Ravindra, Zachary Smith, and  Pratyush Tiwary. "Automatic mutual information noise omission (AMINO): generating order parameters for molecular systems" Molecular Systems Design & Engineering. 2020. [https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract](https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract)
       * Code: [https://github.com/tiwarylab/amino](https://github.com/tiwarylab/amino)
-<img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/amino_on_but.png" width="350">   
+<img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/amino_on_but.png" width="350" class="center">   
 
    * Hierarchical TICA   
       * splitting your protein into domains or regions, doing tica separately on the features of each individual domain and on the features connecting domains, then do tica on the top tica components from these tica calculations
