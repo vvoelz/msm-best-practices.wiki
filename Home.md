@@ -63,9 +63,9 @@ JGP - Jason G. Pattis
 ![funnel](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/steps_funnel.png)   
 *Typical steps of determining a MSM state; which in general should help you funnel down to one state label, reducing the descriptors used to quantify the conformational change at each step, Harrigon et al. Biophysical Journal. 2017*
 
-## python basics and tricks to make things easier
+## Python basics and tricks to make things easier
 
-### loading folding@home trajectories into python
+### Loading folding@home trajectories into python
 
 ### Using dictionaries to label trajectories 
 
@@ -120,6 +120,11 @@ dist_inds = np.load(open("outfile.npy","rb"))
 feat1 = coor.featurizer(pdb)
 feat1.add_distances(dist_inds)
 ```
+
+More folding featurizations defined here [https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/featurize_02.py
+](https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/featurize_02.py
+)
+
 ## Featurization: Common choices for Binding
    * Distance between every 3rd ligand heavy atom and every 5th alpha carbons and pairwise every 5th alpha carbon distance
       * Captures global protein motions
@@ -191,6 +196,40 @@ exrmsd_feat1.add_custom_func(external_rmsd, 1, b_gro, atom_indices=ligand_indice
 exrmsd_trj = coor.load(files, features=exrmsd_feat1, stride=10)
 ```
 # Feature Reduction
+The number of pairwise distances grows rapidly with larger proteins   
+The memory requirement for TICA scales with N_features^3 causing diminishing returns when adding more RAM   
+On a workstation with 128 GB of RAM I will crash due to lack of memory at ~ 9000 features (JGP)   
+Large number of features is also harder to interpret   
+Reducing the number of features before TICA may be necessary
+but how should we do it?
+   * Using a distance cutoff can reduce features
+      * eg. distances that at no point in the trajectory come within 10 Å are filtered out (shown in Featurization: Common choices for folding or conformational change)   
+         * This has worked really well for me (JGP)
+         * 10 - 12 Å is really conservative, things that even come close to being a contact are included
+   * Zooming in on a specific area of interest on your protein
+      * eg. distances from ligand to residues near binding site (shown in Featurization: Common choices for Binding)
+         * you can capture your process of interest in high resolution   
+         * you can potentially filter out noise from distant regions on your protein uninvolved in your process of interest
+         * you may miss global conformational changes
+         * you may miss alosteric connections between your area of interest and distant areas of the protein
+   * Laplacian score
+      * Laplacian score and genetic algorithm may be a better method for filtering distances
+      * code uses msmbuilder and gmrq score, could be updated to pyemma with vamp-2 score on VAMP dimensionality reduction
+      * paper: Anu George, Madhura Purnaprajna, Prashanth Athri​. "Laplacian score and genetic algorithm based automatic feature selection for Markov State Models in adaptive sampling based molecular dynamics" PeerJ Physical Chemistry. 2020. [https://peerj.com/articles/pchem-9/](https://peerj.com/articles/pchem-9/)
+      * code: [https://github.com/anuginu/MSM_latest](https://github.com/anuginu/MSM_latest)
+   * AMINO
+      * The idea here is that not all features carry significantly different information, and with an appropriate distance function, we can identify groups of features carrying similar information
+      *  Select a single feature from each cluster
+      * I tested this on pentapeptide and it worked well to capture the top tica component but the information from the other tica components was lost (measured by VAMP score) (JGP)
+      * Paper: Pavan Ravindra, Zachary Smith, and  Pratyush Tiwary. "Automatic mutual information noise omission (AMINO): generating order parameters for molecular systems" Molecular Systems Design & Engineering. 2020. [https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract](https://pubs.rsc.org/en/content/articlelanding/2020/ME/C9ME00115H#!divAbstract)
+      * Code: [https://github.com/tiwarylab/amino](https://github.com/tiwarylab/amino)
+   * Hierarchical TICA
+         * splitting your protein into domains or regions, doing tica separately on the features of each individual domain and on the features connecting domains, then do tica on the top tica components from these tica calculations
+         * Has been shown to retain a very high percentage of kinitic variance
+         * interpreting the motion represented by layers of tica will be very difficult (this is a large disadvantage in my opinion JGP)
+         * Paper: Guillermo Pérez-Hernández and Frank Noé. "Hierarchical Time-Lagged Independent Component Analysis: Computing Slow Modes and Reaction Coordinates for Large Molecular Systems" JCTC. 2016 [https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738](https://pubs.acs.org/doi/10.1021/acs.jctc.6b00738)
+
+
 
 # Feature Selection
 
@@ -207,5 +246,7 @@ exrmsd_trj = coor.load(files, features=exrmsd_feat1, stride=10)
 ## Eigenvector scaling
 
 ## What tica lag time should I use?
+
+## Sparse TICA
 
 # Clustering
