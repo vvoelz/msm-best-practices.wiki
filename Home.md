@@ -241,6 +241,7 @@ but how should we do it?
 ![htica image](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_reduction/hTICA.png)
 
 # Feature Selection
+## Theory
 The variational principal found that when accounting for noise using cross validation there was an upper bound to the timescales predicted by tica, vamp dimensionality reduction, and MSMs. This means that choices predicting slower timescales better approximate the true processes
 
 Frank Noé and Feliks Nüske "A Variational Approach to Modeling Slow Processes in Stochastic Dynamical Systems" Multiscale Model. Simul. 2013. [https://doi.org/10.1137/110858616](https://doi.org/10.1137/110858616)
@@ -249,8 +250,18 @@ Feliks Nüske, Bettina G. Keller*, Guillermo Pérez-Hernández, Antonia S. J. S.
 
 ![upper bound](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_selection/upper_bound.png)
 
-This has lead to the GMRQ score and the VAMP-2 score
+This has lead to the GMRQ score and the VAMP-2 score   
+The GMRQ compares two eigenvector and eigenvalue decompositions   
+the VAMP-2 score compares two single value decompositions
+VAMP-2 score will work better on noisy data
 
+GMRQ score paper: McGibbon, Robert T., and Vijay S. Pande. Variational cross-validation of slow dynamical modes in molecular kinetics [J. Chem. Phys.](https://aip.scitation.org/doi/10.1063/1.4916292) 142, 124105 (2015)
+
+VAMP score paper: Wu, H., Noé, F. Variational Approach for Learning Markov Processes from Time Series Data. J Nonlinear Sci 30, 23–66 (2020). [https://doi.org/10.1007/s00332-019-09567-y](https://doi.org/10.1007/s00332-019-09567-y)
+
+## Cross validation Theory
+
+## Summary of best practices
 # Dimensionality Reduction
 
 ## Tica
