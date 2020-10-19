@@ -206,7 +206,7 @@ exrmsd_trj = coor.load(files, features=exrmsd_feat1, stride=10)
 The number of pairwise distances grows rapidly with larger proteins   
 The memory requirement for TICA scales with N_features^3 causing diminishing returns when adding more RAM   
 On a workstation with 128 GB of RAM I will crash due to lack of memory at ~ 9000 features (JGP)   
-Large number of features is also harder to interpret   
+Using a large number of features is also harder to interpret   
 Reducing the number of features before TICA may be necessary
 but how should we do it?
    * Using a distance cutoff
