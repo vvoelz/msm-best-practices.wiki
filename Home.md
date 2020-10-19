@@ -252,7 +252,7 @@ Feliks Nüske, Bettina G. Keller*, Guillermo Pérez-Hernández, Antonia S. J. S.
 
 This has lead to the GMRQ score and the VAMP-2 score   
 The GMRQ compares two eigenvector and eigenvalue decompositions   
-the VAMP-2 score compares two single value decompositions
+the VAMP-2 score compares two single value decompositions   
 VAMP-2 score will work better on noisy data
 
 GMRQ score paper: McGibbon, Robert T., and Vijay S. Pande. Variational cross-validation of slow dynamical modes in molecular kinetics [J. Chem. Phys.](https://aip.scitation.org/doi/10.1063/1.4916292) 142, 124105 (2015)
