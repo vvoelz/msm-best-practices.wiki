@@ -260,6 +260,13 @@ GMRQ score paper: McGibbon, Robert T., and Vijay S. Pande. Variational cross-val
 VAMP score paper: Wu, H., Noé, F. Variational Approach for Learning Markov Processes from Time Series Data. J Nonlinear Sci 30, 23–66 (2020). [https://doi.org/10.1007/s00332-019-09567-y](https://doi.org/10.1007/s00332-019-09567-y)
 
 ## Cross validation Theory
+50:50 shuffle split is the best cross validation technique for 50 or fewer observations of your process of interest   
+randomly selection 50% of trajectories without replacement (trajectories of roughly equal length) to be part of the test set, and the other half is part of the validation set. This is repeated 5 or more times  
+
+K-fold cross validation   
+eg. 5-fold - trajectories are split into 5 equal size groups   
+groups should be mixed eg. all trajectories starting from the folded state are in fold 1 and 2 would be bad   
+four folds are placed in the test group and one fold is placed in the validation group, rotate through the folds
 
 ## Summary of best practices
 # Dimensionality Reduction
