@@ -260,13 +260,23 @@ GMRQ score paper: McGibbon, Robert T., and Vijay S. Pande. Variational cross-val
 VAMP score paper: Wu, H., Noé, F. Variational Approach for Learning Markov Processes from Time Series Data. J Nonlinear Sci 30, 23–66 (2020). [https://doi.org/10.1007/s00332-019-09567-y](https://doi.org/10.1007/s00332-019-09567-y)
 
 ## Cross validation Theory
+### 50:50 shuffle split
 50:50 shuffle split is the best cross validation technique for 50 or fewer observations of your process of interest   
 randomly selection 50% of trajectories without replacement (trajectories of roughly equal length) to be part of the test set, and the other half is part of the validation set. This is repeated 5 or more times  
 
-K-fold cross validation   
+### K-fold cross validation   
 eg. 5-fold - trajectories are split into 5 equal size groups   
 groups should be mixed eg. all trajectories starting from the folded state are in fold 1 and 2 would be bad   
 four folds are placed in the test group and one fold is placed in the validation group, rotate through the folds
+
+### why shuffle split over 5-fold
+In a dataset with 10 folding events(or other process of interest)   
+shuffle split would give on average 5 folding events in the test set and 5 folding events in the validation set   
+k-fold would give on average 8 folding events in the test set and 2 folding events in the validation set    
+   - having only 2 folding events in the validation set is going to be very noisy and leaves a high chance that some folds may have 0 folding events where a good description of folding will be scored as noise
+   - if one folding event is an outlier there is a chance in shuffle split that it will always be in the training set or always in the validation set
+      - this can be minimized by doing 15 or more iterations of shuffle split
+   - having a disconnected MSM is usually a bigger issue that an outlier process of interest
 
 ## Summary of best practices
 # Dimensionality Reduction
