@@ -282,13 +282,13 @@ k-fold would give on average 8 folding events in the test set and 2 folding even
 
 ## Summary of best practices
 This paper is a really great tutorial/example of feature selection   
-* The Noe lab argues that feature selection should be done on the dimensionality reduction step to minimize the hyper-parameters later
-* Use shuffle split cross validation. I've found 15 iterations works well (JGP)
-* use the VAMP-2 score on the VAMP dimensionality reduction
-* score on top 5 to 10 singular values (reduce for noisy data)
-* don't put as much faith in VAMP score on under-sampled datasets
-* continuous features like distances will have their score increase when binned more finely and scored on the MSM
-* binary features like contacts will have their score stay the same on the MSM because there is no more information to be extracted
+   * The Noe lab argues that feature selection should be done on the dimensionality reduction step to minimize the hyper-parameters later
+   * Use shuffle split cross validation. I've found 15 iterations works well (JGP)
+   * use the VAMP-2 score on the VAMP dimensionality reduction
+   * score on top 5 to 10 singular values (reduce for noisy data)
+   * don't put as much faith in VAMP score on under-sampled datasets
+   * continuous features like distances will have their score increase when binned more finely and scored on the MSM
+   * binary features like contacts will have their score stay the same on the MSM because there is no more information to be extracted   
 Martin K. Scherer,  Brooke E. Husic,  Moritz Hoffmann,  Fabian Paul,  Hao Wu, and  Frank Noé. Variational selection of features for molecular kinetics. J. Chem. Phys. 150, 194108 (2019); [https://doi.org/10.1063/1.5083040](https://doi.org/10.1063/1.5083040)   
 code: [https://github.com/markovmodel/feature_selection](https://github.com/markovmodel/feature_selection)   
 <p align="center">
