@@ -305,6 +305,8 @@ Schwantes, C. R., & Pande, V. S. (2013). Improvements in Markov State Model Cons
 
 Perez-Hernandez, G., Paul, F., Giorgino, T., De Fabritiis, G., & Noé, F. (2013). Identification of slow molecular order parameters for Markov model construction. The Journal of Chemical Physics, 139(1), 015102. http://doi.org/10.1063/1.4811489   
 
+![tica vs pca](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/tica/tica_vs_pca.png)
+
 ## VAMP
 
 ## Other options
