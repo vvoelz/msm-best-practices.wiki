@@ -291,7 +291,9 @@ This paper is a really great tutorial/example of feature selection
 * binary features like contacts will have their score stay the same on the MSM because there is no more information to be extracted
 Martin K. Scherer,  Brooke E. Husic,  Moritz Hoffmann,  Fabian Paul,  Hao Wu, and  Frank Noé. Variational selection of features for molecular kinetics. J. Chem. Phys. 150, 194108 (2019); [https://doi.org/10.1063/1.5083040](https://doi.org/10.1063/1.5083040)   
 code: [https://github.com/markovmodel/feature_selection](https://github.com/markovmodel/feature_selection)   
-![feature selection workflow](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_selection/feature_selection_workflow.png)   
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_selection/feature_selection_workflow.png" width="350">   
+</p>  
 *Scoring features early on reduces the hyperparameter search space down the road)
 
 # Dimensionality Reduction
