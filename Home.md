@@ -298,8 +298,7 @@ k-fold would give on average 8 folding events in the test set and 2 folding even
 # Clustering
 MSMs are made using discrete states, so the conformational space must be clustered into states
 ![cluster to descrete](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/clustering/cluster_to_descrete.png)
-* The high demential trajectory is clustered into discrete states and can not be represented in 1 dimension (cluster state) Prinz et al. J Chem Phys. 2011
-*
+*The high demential trajectory is clustered into discrete states and can not be represented in 1 dimension (cluster state) Prinz et al. J Chem Phys. 2011*
 
 ## picking a number of clusters
 ### pyemma's msm.score_cv() function is shuffle split under the hood
