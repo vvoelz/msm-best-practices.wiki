@@ -14,6 +14,7 @@ JGP - Jason G. Pattis
    - MSM's What are the benefits
    - MSM construction: an overview
    - python basics and tricks to make things easier
+   - [[Mathematical concepts behind MSMs]] 
 2. Featurization
    * Common choices for folding or conformational change
    * Common choices for binding
