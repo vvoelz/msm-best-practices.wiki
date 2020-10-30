@@ -25,6 +25,7 @@ We *could* answer these questions by considering the time-average of states visi
 
 ## Stochastic matrices
 
+To describe the population flow of our ensemble of players over time, we can use a **transition matrix**, **T**:
 
 
 
