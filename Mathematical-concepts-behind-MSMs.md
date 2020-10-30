@@ -4,7 +4,10 @@ Much of the theory behind MSM was developed in the applied math community (speci
 
 # Discrete-time Markov processes
 
-A Markov processes is a stochastic (i.e. having some element of random chance) process
+A Markov process is a dynamical process that is **[stochastic](https://en.wikipedia.org/wiki/Stochastic_process)**, which means it has some element of random chance.  A dynamical process that is **Markovian** is one where the future state of a system depends *only* on the current state of the system, and not on the past history of system.   Such processes are named after Russian mathematician [Andrey Markov](https://en.wikipedia.org/wiki/Andrey_Markov).  You might also hear the phrase "[Markov chain](https://en.wikipedia.org/wiki/Markov_chain)", or "Markov jump process" -- these are essentially interchangeable.
+
+A good example of Markov process is a board game
+
  
 ## Markov jump processes as stochastic matrices
 
