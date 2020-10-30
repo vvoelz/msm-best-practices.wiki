@@ -8,11 +8,18 @@ A Markov process is a dynamical process that is **[stochastic](https://en.wikipe
 
 A good example of a Markov process is a board game, like Monopoly, where you roll the dice to determine which space on the board to travel next.  The "time" in the game is *discrete* -- it progresses in discrete steps with each roll of the dice.  
 
- 
 ## Markov jump processes as stochastic matrices
 
+Let's consider a simple two-state Markov process:
+
 ![steps](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/markov_jump.png)   
-*A simple two-state Markov jump process.*   
+
+This is a simple game, where we start at one of the states (either state 1 or state 2), and roll a die to determine where to go next.  The labels on the arrows tell you the probability of making each move.   If we want to implement this game, we could use a ten-sided die and follow these rules:
+
+* In state 1: If we roll a 6 or less, we stay where we are; otherwise (7 or higher) we move to state 2.
+* In state 2: If we roll a 1, we move to state 1; otherwise we stay where we are.
+
+Even though this game is very simple, there are some interesting non-trivial questions about how the game will play out *on average*:  
 
 
 
