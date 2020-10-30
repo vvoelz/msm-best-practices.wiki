@@ -11,6 +11,9 @@ A good example of a Markov process is a board game, like Monopoly, where you rol
  
 ## Markov jump processes as stochastic matrices
 
+![steps](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/markov_jump.png)   
+*A simple two-state Markov jump process.*   
+
 
 
 ## Graphs and Networks
