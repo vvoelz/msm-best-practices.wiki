@@ -29,25 +29,26 @@ To describe the population flow over time, we can use a **transition matrix**, w
 
 <!-- Encoded with https://jsfiddle.net/8ndx694g/ 
 \mathbf{T} = \begin{bmatrix}
-	p_{11} & p_{12} \\
-	p_{21} & p_{22} \end{bmatrix}
+	p_{11} & p_{21} \\
+	p_{12} & p_{22} \end{bmatrix}
 	= \begin{bmatrix}
 	0.6 & 0.1 \\
 	0.4 & 0.9 \end{bmatrix}
 -->
-<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BT%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%0A%09p_%7B11%7D%20%26%20p_%7B12%7D%20%5C%5C%0A%09p_%7B21%7D%20%26%20p_%7B22%7D%20%5Cend%7Bbmatrix%7D%0A%09%3D%20%5Cbegin%7Bbmatrix%7D%0A%090.6%20%26%200.1%20%5C%5C%0A%090.4%20%26%200.9%20%5Cend%7Bbmatrix%7D">
+<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BT%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%0A%09p_%7B11%7D%20%26%20p_%7B21%7D%20%5C%5C%0A%09p_%7B12%7D%20%26%20p_%7B22%7D%20%5Cend%7Bbmatrix%7D%0A%09%3D%20%5Cbegin%7Bbmatrix%7D%0A%090.6%20%26%200.1%20%5C%5C%0A%090.4%20%26%200.9%20%5Cend%7Bbmatrix%7D">
+
+Here, *p<sub>ij</sub>* is the probability of transitioning from state *i* to state *j*.
 
 Using the transition matrix, propagating the population flow in discrete time steps *t*= 0, 1, 2, ... can be accomplished by matrix multiplication.  Consider the state populations p<sub>1</sub>(*t*), p<sub>2</sub>(*t*)  at some (discrete) time *t*, stored in a column vector **p**(*t*) = (p<sub>1</sub>, p<sub>2</sub>)(*t*).   The populations at the next time step can be obtained by multiplying the population column vector **p**(*t*) by the matrix **T** to get **p**(*t*+1).
 
 <!-- Encoded with https://jsfiddle.net/8ndx694g/ 
-
 \mathbf{p}(t+1) = \mathbf{T} \mathbf{p}(t) = \begin{bmatrix}
-	p_{11} & p_{12} \\
-	p_{21} & p_{22} \end{bmatrix} \begin{pmatrix}
+	p_{11} & p_{21} \\
+	p_{12} & p_{22} \end{bmatrix} \begin{pmatrix}
 	p_1 \\
 	p_2 \end{pmatrix}
 -->
-<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bp%7D(t%2B1)%20%3D%20%5Cmathbf%7BT%7D%20%5Cmathbf%7Bp%7D(t)%20%3D%20%5Cbegin%7Bbmatrix%7D%0A%09p_%7B11%7D%20%26%20p_%7B12%7D%20%5C%5C%0A%09p_%7B21%7D%20%26%20p_%7B22%7D%20%5Cend%7Bbmatrix%7D%20%5Cbegin%7Bpmatrix%7D%0A%09p_1%20%5C%5C%0A%09p_2%20%5Cend%7Bpmatrix%7D">
+<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bp%7D(t%2B1)%20%3D%20%5Cmathbf%7BT%7D%20%5Cmathbf%7Bp%7D(t)%20%3D%20%5Cbegin%7Bbmatrix%7D%0A%09p_%7B11%7D%20%26%20p_%7B21%7D%20%5C%5C%0A%09p_%7B12%7D%20%26%20p_%7B22%7D%20%5Cend%7Bbmatrix%7D%20%5Cbegin%7Bpmatrix%7D%0A%09p_1%20%5C%5C%0A%09p_2%20%5Cend%7Bpmatrix%7D">
 
 In our specific example above, if we start 100% of the population in state 1, then in the next step we will obtain a population vector like so:
 
@@ -91,7 +92,7 @@ Stochastic matrices have some particular properties:
 
 * Because the probability of transitions must be conserved (i,e. the probability of transitioning from state *i* to any possible state *j* must be 1), all *columns* of **T** must sum to 1: <img src="https://render.githubusercontent.com/render/math?math=%5Csum_%7Bi%7D%20p_%7Bij%7D%20%3D%201">
 <!-- Encoded with https://jsfiddle.net/8ndx694g/ 
-\sum_{i} p_{ij} = 1
+\sum_{i} T_{ij} = 1
 -->
 
 Because stochastic matrices satisfy these properties, and also are subject to the **[Perron-Frobenius Theorem](https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem)**, it furthermore follows that they have a unique **spectrum** of eigenvalues:<sup>*</sup>
@@ -111,21 +112,69 @@ For the time-being, let's assume that our transition matrix **T** does obey deta
 \end{eqnarray} -->
 <img src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Beqnarray%7D%0A%5Cmathbf%7Bp%7D(t%2B1)%20%26%3D%20%5Cmathbf%7BT%7D%5Cmathbf%7Bp%7D(t)%20%5C%5C%0A%5Cmathbf%7Bp%7D(t%2B2)%20%26%3D%20%5Cmathbf%7BT%7D%5Cmathbf%7Bp%7D(t%2B1)%20%3D%20%5Cmathbf%7BT%7D%5Cmathbf%7BT%7D%5Cmathbf%7Bp%7D(t)%20%3D%20%5Cmathbf%7BT%7D%5E2%5Cmathbf%7Bp%7D(t)%20%5C%5C%0A...%5C%5C%0A%5Cmathbf%7Bp%7D(t%2Bn)%20%26%3D%20%5Cmathbf%7BT%7D%5En%5Cmathbf%7Bp%7D(t)%20%0A%5Cend%7Beqnarray%7D">
 
-Does this process converge on some set of populations in the limit of *n* 
+Does this process converge on some set of populations in the limit of *n* &#8594; &#8734;?  Indeed it does!  Assuming that **T** is of full rank and that its eigenvectors span the *N*-dimensional vector space, consider that any population vector **p** can be described as some linear combination of the (right) eigenvectors of **T**, ψ<sub>i</sub>:
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\mathbf{p} = \sum_i c_i \psi_i -->
+<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7Bp%7D%20%3D%20%5Csum_i%20c_i%20%5Cpsi_i">
 
+where *c*<sub>*i*</sub> are linear coefficients.  Because **T** ψ<sub>i</sub> = λ<sub>i</sub> ψ<sub>i</sub>,  each multiplication of **T** scales the *i*<sup>th</sup> component by its corresponding eigenvalue:
+
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\mathbf{T}^n\mathbf{p} = \sum_i c_i \lambda_i^n \psi_i -->
+<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BT%7D%5En%5Cmathbf%7Bp%7D%20%3D%20%5Csum_i%20c_i%20%5Clambda_i%5En%20%5Cpsi_i%20">
+
+Since |λ<sub>*i*</sub>| < 1 for *i* = 2, 3, ... *N*, as *n* &#8594; &#8734; all these components shrink to zero, and the limit will converge to *c*<sub>1</sub> ψ<sub>1</sub>.  Thus, the dominant eigenvector represents the **equilibrium populations**.  We can choose to normalize this eigenvector anyway we wish, so let's normalize it such that its elements sum to 1, like a proper population vector, and give it a special name, **π**.  Each element π<sub>*i*</sub> is the equilibrium population of state *i*.  Another name for this vector is the **stationary state** (or stationary eigenvector), since
+
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\mathbf{T}\mathbf{\pi} = \mathbf{\pi} -->
+<img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BT%7D%5Cmathbf%7B%5Cpi%7D%20%3D%20%5Cmathbf%7B%5Cpi%7D">
 
 ### Detailed balance 
 
-Finally, in order for a stochastic matrix to properly describe molecular kinetics, it must obey **detailed balance**.
+Finally, in order for a stochastic matrix to properly describe molecular kinetics, it must obey **detailed balance**.  Detailed balance is the consequence of **microscopic reversibility**.   In statistical mechanics, the the number of microscopic transitions from any state *i* to any state *j* must be the same in both directions at equilibrium.  In the context of the simple two-state Markov jump game described above, detailed balance says that the number of jumps from state 1 to state 2 must be the same as the number of jumps from state 2 to state 1.   This is obvious if we think about a single player, whose time-averaged behavior reflects the ensemble average -- the number of jumps has to be the same in both directions.  Similarly, statistical mechanics says that a protein molecule in solution, if given enough time, will visit all possible conformational states.   A protein in solution will continually fold and unfold stochastically, but the number of folding events must be equal to the number of unfolding events.
 
-p.s. A good paper that discusses this is Deuflhard et al. Linear Algebra and its Applications 315 (2000) 39–59
+Consider a trajectory of *N* Markov jumps, where *N* is very large.  The number of jumps from state *i* to state *j* is expected to be the number of steps where we start from state *i*, *N*π<sub>*i*</sub>, times the probability of making a jump from state *i* to state *j*, *p<sub>ij</sub>*.   We should expect the same number in the reverse direction as well, *N*π<sub>*j*</sub> p<sub>ji</sub>*.  Equating these two expressions, and canceling a factor of *N* from each side, we obtain the detailed balance condition:
 
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\pi_i p_{ij} = \pi_j p_{ji} -->
+<img src="https://render.githubusercontent.com/render/math?math=%5Cpi_i%20p_%7Bij%7D%20%3D%20%5Cpi_j%20p_%7Bji%7D">
 
+Rearranging this expression, the ratio of equilibrium populations for states *i* and *j* are equal to the ratio of the incoming and outgoing transition probabilities:
+
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\frac{\pi_i}{\pi_j} = \frac{p_{ji}}{p_{ij}}  -->
+<img src="https://render.githubusercontent.com/render/math?math=%5Cfrac%7B%5Cpi_i%7D%7B%5Cpi_j%7D%20%3D%20%5Cfrac%7Bp_%7Bji%7D%7D%7Bp_%7Bij%7D%7D%20">
+
+This means that in our example above, we can use detailed balance to compute the equilibrium populations from the ratio  π<sub>1</sub>/π<sub>2</sub> = p<sub>21</sub>/p<sub>12</sub> = 0.1/0.4 = 1/4.   Thus, state 2 has four times the equilibrium population of state 1, i.e. **π** = (0.2, 0.8).  You can verifytis for yourself by calculating the stationary eigenvector of **T**.
+
+It should be noted that for detailed balance to be enforced, the above expression *must* hold for *all* pairs of states *i* and *j*.  This is a significant constraint to place on a Markov process.  For instance, a random assignment probabilities *p_<sub>ij</sub>* to a collection of *N* > 2 states is very likely to *not* obey detailed balance.   
+
+Here's simple example of system that does *not* obey detailed balance:
+
+```
+[show three state system with cycles]
+```
+
+Salient features here is that because of symmetry, there is a steady-state equilibrium (each state is visited equal number of times) but this system is non-equilibrium because it does not obey detailed balance.    (BTW here has been some interesting work doe on non-equilibrium Markov models -- cite....)
 
 
 
 ## Graphs and Networks
 
+MSMs are graphs or networks, and there is a whole vocab to go with that:
+
+* **ergodic** -- ability to visit every state from every other state
+* cyclic/acyclic
+* directed vs. adirected
+
+
 # Relation to continuous-time master equation
 
--- Notes on continuous- and discrete-time chemical master equation kinetics
+See: [[Notes on continuous- and discrete-time chemical master equation kinetics]]
+
+
+# References
+
+*** p.s. A good paper that discusses this is Deuflhard et al. Linear Algebra and its Applications 315 (2000) 39–59
+
+
