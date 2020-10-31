@@ -170,8 +170,7 @@ MSMs are graphs or networks, and there is a whole vocab to go with that:
 
 # Relation to continuous-time master equation
 
-See: [[Notes on continuous- and discrete-time chemical master equation kinetics]]
-
+See: [Notes_on_master_equation_kinetics.pdf](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/notes-on-chemical-master-eq/Notes_on_master_equation_kinetics.pdf)
 
 # References
 
