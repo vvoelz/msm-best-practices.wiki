@@ -28,14 +28,12 @@ We *could* answer these questions by considering the time-average of states visi
 To describe the population flow over time, we can use a **transition matrix**, which we will call **T**:
 
 <!-- Encoded with https://jsfiddle.net/8ndx694g/ 
-
 \mathbf{T} = \begin{bmatrix}
 	p_{11} & p_{12} \\
 	p_{21} & p_{22} \end{bmatrix}
 	= \begin{bmatrix}
 	0.6 & 0.1 \\
 	0.4 & 0.9 \end{bmatrix}
-
 -->
 <img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BT%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%0A%09p_%7B11%7D%20%26%20p_%7B12%7D%20%5C%5C%0A%09p_%7B21%7D%20%26%20p_%7B22%7D%20%5Cend%7Bbmatrix%7D%0A%09%3D%20%5Cbegin%7Bbmatrix%7D%0A%090.6%20%26%200.1%20%5C%5C%0A%090.4%20%26%200.9%20%5Cend%7Bbmatrix%7D">
 
@@ -70,7 +68,9 @@ In general, if we have *N* states, the Markov process can be described by an *N*
 Any transition matrix that describes a Markov
 
 
-**IMPORTANT NOTE ABOUT NOMENCLATURE!**  An annoying thing about standard matrix notation for stochastic matrices is that elements of matrices are denoted *T*<sub>*ij*</sub>, where *i* is the row index, and *j* is the column index.  This means that *T*<sub>*ij*</sub> is the probability of transitioning from state *j* to *i*, which is confusing.  When written in papers (including ours), you will often see something like "elements *T*<sub>*ji*</sub> are the probabilities of transitioning from state *i* to *j*".
+### IMPORTANT NOTE ABOUT NOMENCLATURE!
+
+An annoying thing about standard matrix notation for stochastic matrices is that elements of matrices are denoted *T*<sub>*ij*</sub>, where *i* is the row index, and *j* is the column index.  This means that *T*<sub>*ij*</sub> is the probability of transitioning from state *j* to *i*, which is confusing.  When written in papers (including ours), you will often see something like "elements *T*<sub>*ji*</sub> are the probabilities of transitioning from state *i* to *j*".
 
 In other papers, this issue is (perhaps even more annoyingly) addressed by using **left-multiplication** of the transition matrix, like so:
 
@@ -82,6 +82,46 @@ In other papers, this issue is (perhaps even more annoyingly) addressed by using
 In this scheme, **p**<sup>*T*</sup> is a (1 x *N*) *row* vector (i.e. the transpose of a standard *N* x 1 column vector), which is being left-multiplied by **T** to get a new row vector.   This way, elements *T*<sub>*ij*</sub> contain the probabilities of transitioning from state *i* to *j*.
 
 This nomenclature issue may seem trivial, but it has real consequences when you are trying to deal with transition matrices in python packages like PyEMMA or MSMBuilder.  To avoid confusion, these packages store the transition matrix where `T[i][j]` is the probability of transitioning from state *i* to *j*.  If you are interested in knowing the left and right eigenvectors of **T** (see below), you need to know what convention the program is using!
+
+### Properties of Stochastic Matrices
+
+Stochastic matrices have some particular properties:
+
+* Because entries are probabilities, all entries must be non-negative, and not greater than 1.   
+
+* Because the probability of transitions must be conserved (i,e. the probability of transitioning from state *i* to any possible state *j* must be 1), all *columns* of **T** must sum to 1: <img src="https://render.githubusercontent.com/render/math?math=%5Csum_%7Bi%7D%20p_%7Bij%7D%20%3D%201">
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\sum_{i} p_{ij} = 1
+-->
+
+Because stochastic matrices satisfy these properties, and also are subject to the **[Perron-Frobenius Theorem](https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem)**, it furthermore follows that they have a unique **spectrum** of eigenvalues:<sup>*</sup>
+* **T** has a largest (dominant) eigenvalue λ<sub>1</sub> = 1.
+* The remaining eigenvectors of **T**, λ<sub>*i*</sub> for *i* = 2, 3, ... *N* all have magnitudes |λ<sub>*i*</sub>| < 1.  (Note: at this point, these *could* be complex numbers, but these must be real if we impose detailed balance, see below)
+
+<sup>*</sup>A matrix's **[spectrum](https://en.wikipedia.org/wiki/Spectrum_of_a_matrix)** is its distribution of eigenvalues.  Techniques that examine this spectrum are sometimes called "spectral methods" or "spectral analysis". 
+
+For the time-being, let's assume that our transition matrix **T** does obey detailed balance, such that the non-dominant eigenvalues λ<sub>*i*</sub> for *i* = 2, 3, ... *N* are real, with a magnitude less than 1.  In this case, let's consider what happens to the population of states upon repeated multiplication of **T**:
+
+<!-- Encoded with https://jsfiddle.net/8ndx694g/ 
+\begin{eqnarray}
+\mathbf{p}(t+1) &= \mathbf{T}\mathbf{p}(t) \\
+\mathbf{p}(t+2) &= \mathbf{T}\mathbf{p}(t+1) = \mathbf{T}\mathbf{T}\mathbf{p}(t) = \mathbf{T}^2\mathbf{p}(t) \\
+...\\
+\mathbf{p}(t+n) &= \mathbf{T}^n\mathbf{p}(t) 
+\end{eqnarray} -->
+<img src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Beqnarray%7D%0A%5Cmathbf%7Bp%7D(t%2B1)%20%26%3D%20%5Cmathbf%7BT%7D%5Cmathbf%7Bp%7D(t)%20%5C%5C%0A%5Cmathbf%7Bp%7D(t%2B2)%20%26%3D%20%5Cmathbf%7BT%7D%5Cmathbf%7Bp%7D(t%2B1)%20%3D%20%5Cmathbf%7BT%7D%5Cmathbf%7BT%7D%5Cmathbf%7Bp%7D(t)%20%3D%20%5Cmathbf%7BT%7D%5E2%5Cmathbf%7Bp%7D(t)%20%5C%5C%0A...%5C%5C%0A%5Cmathbf%7Bp%7D(t%2Bn)%20%26%3D%20%5Cmathbf%7BT%7D%5En%5Cmathbf%7Bp%7D(t)%20%0A%5Cend%7Beqnarray%7D">
+
+Does this process converge on some set of populations in the limit of *n* 
+
+
+### Detailed balance 
+
+Finally, in order for a stochastic matrix to properly describe molecular kinetics, it must obey **detailed balance**.
+
+p.s. A good paper that discusses this is Deuflhard et al. Linear Algebra and its Applications 315 (2000) 39–59
+
+
+
 
 
 ## Graphs and Networks
