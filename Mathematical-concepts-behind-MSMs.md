@@ -10,7 +10,7 @@ A good example of a Markov process is a board game, like Monopoly, where you rol
 
 Let's consider a simple two-state Markov process:
 
-![steps](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/markov_jump.png)   
+![markov](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/markov_jump.png)   
 
 This is a simple game, where we start at one of the states (either state 1 or state 2), and roll a die to determine where to go next.  The labels on the arrows tell you the probability of making each move.   If we want to implement this game, we could use a ten-sided die and follow these rules:
 
@@ -151,21 +151,30 @@ It should be noted that for detailed balance to be enforced, the above expressio
 
 Here's simple example of system that does *not* obey detailed balance:
 
-```
-[show three state system with cycles]
-```
+![markov_cycle](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/markov_jump_cycle.png)   
 
-Salient features here is that because of symmetry, there is a steady-state equilibrium (each state is visited equal number of times) but this system is non-equilibrium because it does not obey detailed balance.    (BTW here has been some interesting work doe on non-equilibrium Markov models -- cite....)
+In this Markov jump process, the net flow of population proceeds in the counter-clockwise direction.  Because the clockwise and counter-clockwise transition probabilities are the same for all states, all states will be visited the same number of times, and thus have the same population on average. Therefore, detailed balance is violated: π<sub>i</sub> = π<sub>j</sub>, but *p<sub>i</sub>* does *not* equal *p<sub>j</sub>*.  Indeed, the system is never truly in "equilibrium", even though the average populations may stabilize over time.  Instead we say that the system converges to a **non-equilibrium** steady-state.
 
+Non-equilibrium Markov processes are interesting entities in and of themselves, which arise when describing molecular systems which generate entropy (i.s. dissipate heat), say, when a molecule is a constant fluid flow. There has been some interesting work done on this recently by Knoch and Speck (see References).
 
 
 ## Graphs and Networks
 
-MSMs are graphs or networks, and there is a whole vocab to go with that:
+[Graph Theory](https://en.wikipedia.org/wiki/Graph_theory) uses another set of mathematical concepts you should be aware of.  A **graph** is defined as a collection of **nodes** (sometimes called *vertices* or *points*), where pairs of nodes are connected by **edges** (or links).  There is a whole taxonomy of different kinds of graph structures that can exist, with MSMs being a small subset of these.
 
+Some graph vocabulary you should know:
+
+* **directed** vs. **adirected** (or undirected) graphs. A *directed* graph is one where the des
 * **ergodic** -- ability to visit every state from every other state
 * cyclic/acyclic
-* directed vs. adirected
+* 
+
+Using this vocabulary, we can classify MSMs as directed graphs, for which every pair of nodes must have *must* have two directed edges, (*i*,*j*) and (*j*,*i*)
+
+There also a relatively recent field called [Network Theory](https://en.wikipedia.org/wiki/Network_theory) dedicated to the study of large collections of objects (the genome, protein signaling networks, internet sites, social connections) and how they are related by their graph structure.   
+
+MSMs are graphs or networks, and there is a whole vocab to go with that:
+
 
 
 # Relation to continuous-time master equation
@@ -175,5 +184,10 @@ See: [Notes_on_master_equation_kinetics.pdf](https://github.com/vvoelz/msm-best-
 # References
 
 *** p.s. A good paper that discusses this is Deuflhard et al. Linear Algebra and its Applications 315 (2000) 39–59
+
+Knoch, Fabian, and Thomas Speck. “Cycle Representatives for the Coarse-Graining of Systems Driven into a Non-Equilibrium Steady State.” New Journal of Physics 17, no. 11 (November 3, 2015): 115004. [https://doi.org/10.1088/1367-2630/17/11/115004](https://doi.org/10.1088/1367-2630/17/11/115004).
+
+Knoch, Fabian, and Thomas Speck. “Non-Equilibrium Markov State Modeling of Periodically Driven Biomolecules.” The Journal of Chemical Physics 150, no. 5 (February 7, 2019): 054103. [https://doi.org/10.1063/1.5055818](https://doi.org/10.1063/1.5055818).
+
 
 
