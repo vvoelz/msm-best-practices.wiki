@@ -145,7 +145,7 @@ Rearranging this expression, the ratio of equilibrium populations for states *i*
 \frac{\pi_i}{\pi_j} = \frac{p_{ji}}{p_{ij}}  -->
 <img src="https://render.githubusercontent.com/render/math?math=%5Cfrac%7B%5Cpi_i%7D%7B%5Cpi_j%7D%20%3D%20%5Cfrac%7Bp_%7Bji%7D%7D%7Bp_%7Bij%7D%7D%20">
 
-This means that in our example above, we can use detailed balance to compute the equilibrium populations from the ratio  π<sub>1</sub>/π<sub>2</sub> = p<sub>21</sub>/p<sub>12</sub> = 0.1/0.4 = 1/4.   Thus, state 2 has four times the equilibrium population of state 1, i.e. **π** = (0.2, 0.8).  You can verifytis for yourself by calculating the stationary eigenvector of **T**.
+In our example above, we can use detailed balance to compute the equilibrium populations from the ratio  π<sub>1</sub>/π<sub>2</sub> = p<sub>21</sub>/p<sub>12</sub> = 0.1/0.4 = 1/4.   Thus, state 2 has four times the equilibrium population of state 1, i.e. **π** = (0.2, 0.8).  You can verify this for yourself by calculating the stationary eigenvector of **T**.
 
 It should be noted that for detailed balance to be enforced, the above expression *must* hold for *all* pairs of states *i* and *j*.  This is a significant constraint to place on a Markov process.  For instance, a random assignment probabilities *p_<sub>ij</sub>* to a collection of *N* > 2 states is very likely to *not* obey detailed balance.   
 
@@ -164,16 +164,16 @@ Non-equilibrium Markov processes are interesting entities in and of themselves, 
 
 Some graph vocabulary you should know:
 
-* **directed** vs. **adirected** (or undirected) graphs. A *directed* graph is one where the des
-* **ergodic** -- ability to visit every state from every other state
-* cyclic/acyclic
-* 
+* **directed** vs. **undirected**  graphs.  An *undirected* graph is one where two nodes are connected by edge with no directionality.   An edge (*i*, *j*) is the same as an edge (*j*, *i*).   A *directed* graph is one where the edges have directionality, so that an an edge (*i*, *j*) is unique from an edge (*j*, *i*).  Visually, you can imagine that the edge is an *arrow*, rather than a line.
 
-Using this vocabulary, we can classify MSMs as directed graphs, for which every pair of nodes must have *must* have two directed edges, (*i*,*j*) and (*j*,*i*)
+* **cyclic** vs. **acyclic** graphs.  A *cyclic* graph is one where it is possible to start at one node, and loop back to your starting 
+ point by traveling to other nodes.  An *acyclic* graph is one that contains no loops.  The structure of such graphs are often branch-like or organized in layers.  
+
+* **ergodic** vs. **non-ergodic** graphs.   *Ergodicity* is the ability to visit every state from every other state.  This is an important issue when constructing MSMs of molecular kinetics from trajectory data.  Often times, due to finite sampling issues, a transition is observed from *i* to *j*, but no transitions are observed from *j* to any other state.  Naively setting *p<sub>ji</sub>* = 0 would violate detailed balance, so often such states removed from the set of states in a procedure called **ergodic trimming**. (Cite Caflisch paper in trimming)
+
+Using this vocabulary, we can classify MSMs as directed and ergodic graphs, for which every pair of nodes *must* have two directed edges, (*i*, *j*) and (*j*, *i*).  MSMs are most often cyclic (i.e. they allow cycles) but in some cases may happen to be acyclic.
 
 There also a relatively recent field called [Network Theory](https://en.wikipedia.org/wiki/Network_theory) dedicated to the study of large collections of objects (the genome, protein signaling networks, internet sites, social connections) and how they are related by their graph structure.   
-
-MSMs are graphs or networks, and there is a whole vocab to go with that:
 
 
 
