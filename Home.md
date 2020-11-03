@@ -14,28 +14,28 @@ JGP - Jason G. Pattis
    - MSM's What are the benefits
    - MSM construction: an overview
    - python basics and tricks to make things easier
-   - [[Mathematical concepts behind MSMs]] 
-2. Featurization
+2.  [[02 Mathematical concepts behind MSMs]] 
+3. Featurization
    * Common choices for folding or conformational change
    * Common choices for binding
    * Finding and counting binding events  
-3. Feature reduction
-4. Feature Selection
-5. Dimensionality reduction
+4. Feature reduction
+5. Feature Selection
+6. Dimensionality reduction
    * TICA
    * VAMP
    * Other options
    * How many tica components should I use?
    * Eigenvector scaling
    * What tica lag time should I use?
-6. Clustering
+7. Clustering
    * Statistical error vs discretion error
-7. MSM construction
-8. lumping
-9. Measuring uncertainty in observables
+8. MSM construction
+9. lumping
+10. Measuring uncertainty in observables
    * bootstrapping
    * Bayesian MSMs
-10. Advanced topics
+11. Advanced topics
    * Hidden Markov models
    * TRAM
 
