@@ -31,7 +31,7 @@
 ## Python basics and tricks to make things easier
 
 ### Loading folding@home trajectories into python
-Concatenate trajectories, then align   
+Concatenate trajectories, then align, using gromacs tools in a bash script   
 ```bash
 #!/bin/bash
   
@@ -55,4 +55,17 @@ for i in {0..39}; do # RUNS
         rm -rf RUN${i}/CLONE$j/RUN${i}CLONE$j; done; done
 ```
 
+load all trajectories into python
+```python
+gro = 'RUN2/run2_nw.gro' #unbound gro
+bound_gro = 'RUN21/run21_frame0_nw.gro'
+b_gro = md.load('RUN21/run21_frame0_nw.gro')
+trj_folder = '/media/tun37047/My Passport/PROJ14137/TRAJECTORIES/'
+runs = range(40)
+
+clones = [glob.glob(f'{trj_folder}RUN{x}CLONE*') for x in runs]
+total = len(glob.glob(f'{trj_folder}RUN*CLONE*'))
+clones_dict = {k:v for (k, v) in zip(range(total), np.concatenate(clones))}
+exrmsd_trj = coor.load(list(clones_dict.values()), features=exrmsd_feat1, stride=10)
+```
 ### Using dictionaries to label trajectories 
