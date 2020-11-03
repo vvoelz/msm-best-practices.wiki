@@ -31,5 +31,28 @@
 ## Python basics and tricks to make things easier
 
 ### Loading folding@home trajectories into python
+Concatenate trajectories, then align   
+```bash
+#!/bin/bash
+  
+mkdir TRAJECTORIES
+for i in {0..39}; do # RUNS
+    for j in {0..199}; do # CLONES
+        cd RUN$i/CLONE$j
+        mkdir RUN${i}CLONE$j
+        cp ~/server2/projects/Gromacs/p14137/index.ndx RUN${i}CLONE$j
+        cp frame0.tpr RUN${i}CLONE$j
+        count=0
+        for k in results*; do
+            cp results$count/traj_comp.xtc RUN${i}CLONE$j/traj_$count.xtc
+            count=$(($count+1)); done
+        cd RUN${i}CLONE$j
+        for k in {0..9}; do mv traj_$k.xtc traj_0$k.xtc; done
+        gmx trjcat -f *xtc -o traj.xtc
+        echo -e "1\n24\n" | gmx trjconv -f traj.xtc -s frame0.tpr -n index.ndx -pbc mol -center -o RUN${i}CLONE$j.xtc
+        mv RUN${i}CLONE$j.xtc ../../../TRAJECTORIES
+        cd ../../..
+        rm -rf RUN${i}/CLONE$j/RUN${i}CLONE$j; done; done
+```
 
 ### Using dictionaries to label trajectories 
