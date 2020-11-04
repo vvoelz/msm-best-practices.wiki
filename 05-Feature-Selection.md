@@ -52,4 +52,4 @@ code: [https://github.com/markovmodel/feature_selection](https://github.com/mark
 <p align="center">
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_selection/feature_selection_workflow.png" width="350">   
 </p>  
-*Scoring features early on reduces the hyperparameter search space down the road*
+Scoring features early on reduces the hyperparameter search space down the road
