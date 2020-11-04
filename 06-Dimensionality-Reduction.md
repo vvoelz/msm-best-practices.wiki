@@ -2,6 +2,7 @@
 
 ## Tica
 Uses a covariance matrix and a time-lagged covariance matrix to find the most slowly de-correlating degrees of freedom   
+
 papers:   
 Schwantes, C. R., & Pande, V. S. (2013). Improvements in Markov State Model Construction Reveal Many Non-Native Interactions in the Folding of NTL9. Journal of Chemical Theory and Computation, 9(4), 2000–2009. http://doi.org/10.1021/ct300878a
 
