@@ -12,17 +12,20 @@ Perez-Hernandez, G., Paul, F., Giorgino, T., De Fabritiis, G., & Noé, F. (2013)
 
 ## VAMP
 Variational approach for learning Markov processes (VAMP) dimensionality reduction   
-Uses a covariance matrix and a time-lagged covariance matrix but uses a single value decomposition instead of an eigenvalue and eigenvector decomposition
+Uses a covariance matrix and a time-lagged covariance matrix but uses a single value decomposition instead of an eigenvalue and eigenvector decomposition   
 allows for identification of equilibrium and non-equilibrium motions
 
+Noe lab says VAMP should be a complete replacement for TICA   
+I have had mixed results. Great if you have binding trajectories without unbinding. But it might pull out noise as rare events (JGP)   
+
 theory paper:   
-Wu, H. and Noe, F. 2017. Variational approach for learning Markov processes from time series data. (arXiv:1707.04659v1)[https://arxiv.org/abs/1707.04659]
+Wu, H. and Noe, F. 2017. Variational approach for learning Markov processes from time series data. https://arxiv.org/abs/1707.04659
 
 example on non-equilibrium system:   
-Fabian Paul, Hao Wu, Maximilian Vossel,  Bert L. de Groot, and  Frank Noé. Identification of kinetic order parameters for non-equilibrium dynamics. J. Chem. Phys. 150, 164120 (2019); (https://doi.org/10.1063/1.5083627)[https://doi.org/10.1063/1.5083627]
+Fabian Paul, Hao Wu, Maximilian Vossel,  Bert L. de Groot, and  Frank Noé. Identification of kinetic order parameters for non-equilibrium dynamics. J. Chem. Phys. 150, 164120 (2019); https://doi.org/10.1063/1.5083627
 
 example for feature selection:   
-Martin K. Scherer,  Brooke E. Husic1,  Moritz Hoffmann,  Fabian Paul,  Hao Wu, and  Frank Noé. Variational selection of features for molecular kinetics. J. Chem. Phys. 150, 194108 (2019); (https://doi.org/10.1063/1.5083040)[https://doi.org/10.1063/1.5083040]
+Martin K. Scherer,  Brooke E. Husic1,  Moritz Hoffmann,  Fabian Paul,  Hao Wu, and  Frank Noé. Variational selection of features for molecular kinetics. J. Chem. Phys. 150, 194108 (2019); https://doi.org/10.1063/1.5083040
 
 ## Other options
 
