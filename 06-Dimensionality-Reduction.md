@@ -15,6 +15,8 @@ Variational approach for learning Markov processes (VAMP) dimensionality reducti
 Uses a covariance matrix and a time-lagged covariance matrix but uses a single value decomposition instead of an eigenvalue and eigenvector decomposition   
 allows for identification of equilibrium and non-equilibrium motions
 
+pyEmma manual has a great summary of the math: http://www.emma-project.org/latest/api/generated/pyemma.coordinates.vamp.html#pyemma.coordinates.vamp
+
 Noe lab says VAMP should be a complete replacement for TICA   
 I have had mixed results. Great if you have binding trajectories without unbinding. But it might pull out noise as rare events (JGP)   
 
