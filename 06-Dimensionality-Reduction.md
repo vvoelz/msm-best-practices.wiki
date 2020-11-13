@@ -30,6 +30,22 @@ example for feature selection:
 Martin K. Scherer,  Brooke E. Husic1,  Moritz Hoffmann,  Fabian Paul,  Hao Wu, and  Frank Noé. Variational selection of features for molecular kinetics. J. Chem. Phys. 150, 194108 (2019); https://doi.org/10.1063/1.5083040
 
 ## Other options
+Principal component analysis (PCA)
+   - Finds the highest variance degrees of freedom
+   - Will find large variance loop motions over slow motions in structurally ordered regions   
+
+Spectral Gap optimization of Order Parameters (SGOOP)   
+   - estimates the best combination of features, as quantified by a maximum path entropy estimate of the spectral gap for dynamics viewed as a function of that CV
+   - fallows the variational principal
+   - works on reweighted metadynamics data
+   - works on non-equilibrium data (like Tiwary method (one directional) metadyanimacs
+   - original derivation only gives back one CV
+paper: Pratyush Tiwary and B. J. Berne. Spectral gap optimization of order parameters for sampling complex molecular systems. PNAS. 2016 https://doi.org/10.1073/pnas.1600917113   
+Zachary Smith, Debabrata Pramanik, Sun-Ting Tsai, and Pratyush Tiwary. Multi-dimensional spectral gap optimization of order parameters (SGOOP) through conditional probability factorization. J. Chem. Phys. 149, 234105 (2018); https://doi.org/10.1063/1.5064856   
+code: https://github.com/tiwarylab/SGOOP
+
+VAC-Metadyanmics
+   - rescale the accelerated time from a metadynamics simulation back to equilibrium in order to perform TICA
 
 ## How many tica components should I use
 
