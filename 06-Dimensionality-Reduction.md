@@ -40,6 +40,7 @@ Spectral Gap optimization of Order Parameters (SGOOP)
    - works on reweighted metadynamics data
    - works on non-equilibrium data (like Tiwary method (one directional) metadyanimacs
    - original derivation (and currently available code) only gives back one CV   
+
 paper: Pratyush Tiwary and B. J. Berne. Spectral gap optimization of order parameters for sampling complex molecular systems. PNAS. 2016 https://doi.org/10.1073/pnas.1600917113   
 Zachary Smith, Debabrata Pramanik, Sun-Ting Tsai, and Pratyush Tiwary. Multi-dimensional spectral gap optimization of order parameters (SGOOP) through conditional probability factorization. J. Chem. Phys. 149, 234105 (2018); https://doi.org/10.1063/1.5064856   
 code: https://github.com/tiwarylab/SGOOP
