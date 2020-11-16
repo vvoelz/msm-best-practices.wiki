@@ -170,7 +170,7 @@ model selection for 1 millisecond of STED8 dynamics shows
 
 Shi Chen, Rafal P Wiewiora, et al. The dynamic conformational landscape of the protein methyltransferase SETD8. eLife 2019;8:e45403 DOI: 10.7554/eLife.45403
 
-The Noe lab has also suggested maximizing autocorrelation
+if using vamp with kinetic map, select vamp lag time by using VAMP2 score on MSM
 
 ## Sparse TICA
 Litzinger, F., Boninsegna, L., Wu, H., Nüske, F., Patel, R., Baraniuk, R., et al. (2018). Rapid Calculation of Molecular Kinetics Using Compressed Sensing. Journal of Chemical Theory and Computation, 14(5), 2771–2783. [http://doi.org/10.1021/acs.jctc.8b00089](http://doi.org/10.1021/acs.jctc.8b00089)
