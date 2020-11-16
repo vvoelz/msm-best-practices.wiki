@@ -11,7 +11,7 @@ Perez-Hernandez, G., Paul, F., Giorgino, T., De Fabritiis, G., & Noé, F. (2013)
 ![tica vs pca](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/tica/tica_vs_pca.png)
 
 <p align="center">
-   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_reversibly.png" width="450">   
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_reversibly.png" width="650">   
 </p>
 
 Short equilibrium trajectories can cause TICA to miss slow degrees of freedom that do not contain transitions in both directions   
