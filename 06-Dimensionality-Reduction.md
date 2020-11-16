@@ -73,7 +73,10 @@ cumlative_kinitic_variance = tica.cumvar
 cumlative_kinitic_variance = vamp.cumvar
 ```
 
-![fdis_cum_var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.pdf)
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.pdf" width="350">   
+</p>
+
 
 example from tica on Sars-Cov-2 main protease filtered Ca distances   
 red line 85% orange line 90% yellow line 95%   
