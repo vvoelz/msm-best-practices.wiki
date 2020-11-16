@@ -10,6 +10,14 @@ Perez-Hernandez, G., Paul, F., Giorgino, T., De Fabritiis, G., & Noé, F. (2013)
 
 ![tica vs pca](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/tica/tica_vs_pca.png)
 
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_reversibly.png" width="450">   
+</p>
+
+Short equilibrium trajectories can cause TICA to miss slow degrees of freedom that do not contain transitions in both directions   
+
+Hao Wu, Feliks Nüske, Fabian Paul, Stefan Klus,  Péter Koltai, and  Frank Noé. Variational Koopman models: Slow collective variables and molecular kinetics from short off-equilibrium simulations. J. Chem. Phys. 146, 154104 (2017); https://doi.org/10.1063/1.4979344
+
 ## VAMP
 Variational approach for learning Markov processes (VAMP) dimensionality reduction   
 Uses a covariance matrix and a time-lagged covariance matrix but uses a single value decomposition instead of an eigenvalue and eigenvector decomposition   
@@ -101,6 +109,12 @@ The eigenvectors are scaled by the eigenvalues:
 The kinetic map is a new set of coordinates in which data points x have been transformed such that their Euclidean distance corresponds to their diffusion distance   
 Defined as:   
 ![kinetic map eq](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/kinetic_map_eq.png)
+
+using kinetic map increases the accuracy of clustering which allows using shorter MSM lag times and improves model quality
+![improves clustering](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/improves_timescales.png)
+
+paper:   
+Frank Noé and Cecilia Clementi. Kinetic Distance and Kinetic Maps from Molecular Dynamics Simulation. J. Chem. Theory Comput. 2015, 11, 10, 5002–5011. https://doi.org/10.1021/acs.jctc.5b00553
 
 ### Commute map
 
