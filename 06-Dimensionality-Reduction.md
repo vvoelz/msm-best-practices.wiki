@@ -99,7 +99,7 @@ The eigenvectors are scaled by the eigenvalues:
 ![km scaling](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/km_scaling.png)
 
 The kinetic map is a new set of coordinates in which data points x have been transformed such that their Euclidean distance corresponds to their diffusion distance   
-Defined as:
+Defined as:   
 ![kinetic map eq](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/kinetic_map_eq.png)
 
 ### Commute map
