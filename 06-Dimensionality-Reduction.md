@@ -64,8 +64,20 @@ The total kinetic variance of a system can be calculated as: (from kinetic dista
 Next the cumulative kinetic variance of the first k components can be calculated as:
 ![cum var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/cumlative_kinetic_variance.png)
 
+this can be calculated and plotted in pyemma by using tica.cumvar:
+```python
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True)
+cumlative_kinitic_variance = tica.cumvar
 
+#or with vamp
+cumlative_kinitic_variance = vamp.cumvar
+```
+![fdis cum var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.pdf)
 
+example from tica on Sars-Cov-2 main protease filtered Ca distances   
+red line 85% orange line 90% yellow line 95%   
+The elbow here is closer to 90%
+I have found using fewer tica components reduces noise (JGP)
 ## Eigenvector scaling
 
 ## What tica lag time should I use?
