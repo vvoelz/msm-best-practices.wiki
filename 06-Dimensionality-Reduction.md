@@ -156,9 +156,13 @@ vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
 ## What tica lag time should I use?
 When using commute map, tica lag time makes very little impact on VAMP2 score
 
-![vamp dihedrals](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/lag_dihedrals.png)
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/lag_dihedrals.png" width="450">   
+</p>
 
-![vamp distances](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/lag_distances.png)
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/lag_distances.png" width="450">   
+</p>
 
 model selection for 1 millisecond of STED8 dynamics shows
 - Commute map does better than kinetic map
