@@ -89,7 +89,7 @@ with tica use var_cuttof:
 tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
 ```
 with vamp use dim set to less than one (interprets as a percentage)
-```
+```python
 vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
 ```
 ## Eigenvector scaling
