@@ -55,6 +55,15 @@ binding example:
 Z. Faidon Brotzakis and Michele Parrinello. Enhanced Sampling of Protein Conformational Transitions via Dynamically Optimized Collective Variables. J. Chem. Theory Comput. 2019, 15, 2, 1393–1398. https://doi.org/10.1021/acs.jctc.8b00827
 
 ## How many tica components should I use
+The Noe lab preferred method is to use the number of tica components that capture 95% of the kinetic variance   
+This should be thought of as the amount of kinetic information that a tica component, vamp component, or MSM component describes
+
+The total kinetic variance of a system can be calculated as: (from kinetic distance paper see below)   
+![tot kin var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/total_kinetic_variance.png)
+
+Next the cumulative kinetic variance of the first k components can be calculated as:
+![cum var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/cumlative_kinetic_variance.png)
+
 
 
 ## Eigenvector scaling
