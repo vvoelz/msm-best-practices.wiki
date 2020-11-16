@@ -55,7 +55,7 @@ binding example:
 Z. Faidon Brotzakis and Michele Parrinello. Enhanced Sampling of Protein Conformational Transitions via Dynamically Optimized Collective Variables. J. Chem. Theory Comput. 2019, 15, 2, 1393–1398. https://doi.org/10.1021/acs.jctc.8b00827
 
 ## How many tica components should I use
-\\[ a^2 = b^2 + c^2 \\]
+
 
 ## Eigenvector scaling
 
