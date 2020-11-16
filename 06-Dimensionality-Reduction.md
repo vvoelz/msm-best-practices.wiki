@@ -134,7 +134,35 @@ similar to kinetic map except
 
 ![commute map is better](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/commute_map_is_better.png)
  
+commute map
+- increases the kinetic variance captured by the same number of tica components
+- increases the implied timescale meaning it improved the quality of the model
+- works well with a larger range of tica lag times
+
+when running tica, use commute map   
+
+paper:   
+Frank Noe, Ralf Banisch, and Cecilia Clementi. Commute Maps: Separating Slowly Mixing Molecular Configurations for Kinetic Modeling. J. Chem. Theory Comput. 2016, 12, 11, 5620–5630. https://doi.org/10.1021/acs.jctc.6b00762
+
+using commute map:
+```python
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
+```
+commute map does not currently work with vamp   
+when using vamp use kinetic map(km)
+```python
+vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
+```
 ## What tica lag time should I use?
+When using commute map, tica lag time makes very little impact on VAMP2 score
+
+![vamp dihedrals](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/lag_dihedrals.png)
+
+![vamp distances](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/lag_distances.png)
+
+model selection for 1 millisecond of STED8 dynamics shows
+- Commute map does better than kinetic map
+- when using commute map tica lag time makes very little difference
 
 ## Sparse TICA
 Litzinger, F., Boninsegna, L., Wu, H., Nüske, F., Patel, R., Baraniuk, R., et al. (2018). Rapid Calculation of Molecular Kinetics Using Compressed Sensing. Journal of Chemical Theory and Computation, 14(5), 2771–2783. [http://doi.org/10.1021/acs.jctc.8b00089](http://doi.org/10.1021/acs.jctc.8b00089)
