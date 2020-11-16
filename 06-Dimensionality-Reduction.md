@@ -93,7 +93,7 @@ with vamp use dim set to less than one (interprets as a percentage)
 vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
 ```
 ## Eigenvector scaling
-###Kinetic Map
+### Kinetic Map
 kinetic distance metric for irreducible Markov processes that quantifies how slowly molecular conformations interconvert   
 The eigenvectors are scaled by the eigenvalues:   
 ![km scaling](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/km_scaling.png)
