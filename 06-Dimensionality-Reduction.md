@@ -123,10 +123,15 @@ Frank Noé and Cecilia Clementi. Kinetic Distance and Kinetic Maps from Molecula
 
 ### Commute map
 the commute time, or round-trip time between pairs of states   
-![commute map image](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/commute_map_image.png)
+
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/commute_map_image.png" width="450">   
+</p>
+
 similar to kinetic map except   
 - calculate forward and reverse times separately then average
 - integrate over lag time, decreasing the dependency on a good choice of tica lag time
+
 ![commute map is better](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/commute_map_is_better.png)
  
 ## What tica lag time should I use?
