@@ -74,7 +74,7 @@ cumlative_kinitic_variance = vamp.cumvar
 ```
 
 <p align="center">
-   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.png" width="350">   
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.png" width="450">   
 </p>
 
 
@@ -82,6 +82,16 @@ example from tica on Sars-Cov-2 main protease filtered Ca distances
 red line 85% orange line 90% yellow line 95%   
 The elbow here is closer to 90%
 I have found using fewer tica components reduces noise (JGP)
+
+to use this in pyemma   
+with tica use var_cuttof:   
+```python
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
+```
+with vamp use dim set to less than one (interprets as a percentage)
+```
+vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
+```
 ## Eigenvector scaling
 
 ## What tica lag time should I use?
