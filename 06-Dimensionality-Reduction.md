@@ -116,11 +116,19 @@ using kinetic map increases the accuracy of clustering which allows using shorte
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/improves_timescales.png" width="450">   
 </p>
 
+downside: it is sensitive to choice of tica lag time
+
 paper:   
 Frank Noé and Cecilia Clementi. Kinetic Distance and Kinetic Maps from Molecular Dynamics Simulation. J. Chem. Theory Comput. 2015, 11, 10, 5002–5011. https://doi.org/10.1021/acs.jctc.5b00553
 
 ### Commute map
-
+the commute time, or round-trip time between pairs of states   
+![commute map image](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/commute_map_image.png)
+similar to kinetic map except   
+- calculate forward and reverse times separately then average
+- integrate over lag time, decreasing the dependency on a good choice of tica lag time
+![commute map is better](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/commute_map_is_better.png)
+ 
 ## What tica lag time should I use?
 
 ## Sparse TICA
