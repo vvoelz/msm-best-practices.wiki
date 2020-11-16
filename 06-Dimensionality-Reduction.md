@@ -111,7 +111,10 @@ Defined as:
 ![kinetic map eq](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/kinetic_map_eq.png)
 
 using kinetic map increases the accuracy of clustering which allows using shorter MSM lag times and improves model quality
-![improves clustering](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/improves_timescales.png)
+
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/improves_timescales.png" width="450">   
+</p>
 
 paper:   
 Frank Noé and Cecilia Clementi. Kinetic Distance and Kinetic Maps from Molecular Dynamics Simulation. J. Chem. Theory Comput. 2015, 11, 10, 5002–5011. https://doi.org/10.1021/acs.jctc.5b00553
