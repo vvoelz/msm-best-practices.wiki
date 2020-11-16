@@ -74,7 +74,7 @@ cumlative_kinitic_variance = vamp.cumvar
 ```
 
 <p align="center">
-   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.pdf" width="350">   
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.png" width="350">   
 </p>
 
 
