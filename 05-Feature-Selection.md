@@ -53,8 +53,8 @@ code: [https://github.com/markovmodel/feature_selection](https://github.com/mark
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/feature_selection/feature_selection_workflow.png" width="350">   
 </p>  
 Scoring features early on reduces the hyperparameter search space down the road   
-
-
+   
+   
 Noe Lab has suggested:   
 Combined distance transformation and flexible torsions. where they concatenate the transformed distance feature e
 −d with the flexible torsions
