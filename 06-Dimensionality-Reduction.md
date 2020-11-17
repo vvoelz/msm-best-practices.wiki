@@ -62,44 +62,6 @@ James McCarty and Michele Parrinello. A variational conformational dynamics appr
 binding example:   
 Z. Faidon Brotzakis and Michele Parrinello. Enhanced Sampling of Protein Conformational Transitions via Dynamically Optimized Collective Variables. J. Chem. Theory Comput. 2019, 15, 2, 1393–1398. https://doi.org/10.1021/acs.jctc.8b00827
 
-## How many tica components should I use
-The Noe lab preferred method is to use the number of tica components that capture 95% of the kinetic variance   
-This should be thought of as the amount of kinetic information that a tica component, vamp component, or MSM component describes
-
-The total kinetic variance of a system can be calculated as: (from kinetic distance paper see below)   
-![tot kin var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/total_kinetic_variance.png)
-
-Next the cumulative kinetic variance of the first k components can be calculated as:
-![cum var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/cumlative_kinetic_variance.png)
-
-this can be calculated and plotted in pyemma by using tica.cumvar:
-```python
-tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True)
-cumlative_kinitic_variance = tica.cumvar
-
-#or with vamp
-cumlative_kinitic_variance = vamp.cumvar
-```
-
-<p align="center">
-   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.png" width="450">   
-</p>
-
-
-example from tica on Sars-Cov-2 main protease filtered Ca distances   
-red line 85% orange line 90% yellow line 95%   
-The elbow here is closer to 90%
-I have found using fewer tica components reduces noise (JGP)
-
-to use this in pyemma   
-with tica use var_cuttof:   
-```python
-tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
-```
-with vamp use dim set to less than one (interprets as a percentage)
-```python
-vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
-```
 ## Eigenvector scaling
 ### Kinetic Map
 kinetic distance metric for irreducible Markov processes that quantifies how slowly molecular conformations interconvert   
@@ -171,6 +133,45 @@ model selection for 1 millisecond of STED8 dynamics shows
 Shi Chen, Rafal P Wiewiora, et al. The dynamic conformational landscape of the protein methyltransferase SETD8. eLife 2019;8:e45403. https://doi.org/10.7554/eLife.45403
 
 if using vamp with kinetic map, select vamp lag time by using VAMP2 score on MSM
+
+## How many tica components should I use
+The Noe lab preferred method is to use the number of tica components that capture 95% of the kinetic variance   
+This should be thought of as the amount of kinetic information that a tica component, vamp component, or MSM component describes
+
+The total kinetic variance of a system can be calculated as: (from kinetic map paper)   
+![tot kin var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/total_kinetic_variance.png)
+
+Next the cumulative kinetic variance of the first k components can be calculated as:
+![cum var](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/cumlative_kinetic_variance.png)
+
+this can be calculated and plotted in pyemma by using tica.cumvar:
+```python
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True)
+cumlative_kinitic_variance = tica.cumvar
+
+#or with vamp
+cumlative_kinitic_variance = vamp.cumvar
+```
+
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/fdiskinetic_variance_plot.png" width="450">   
+</p>
+
+
+example from tica on Sars-Cov-2 main protease filtered Ca distances   
+red line 85% orange line 90% yellow line 95%   
+The elbow here is closer to 90%
+I have found using fewer tica components reduces noise (JGP)
+
+to use this in pyemma   
+with tica use var_cuttof:   
+```python
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
+```
+with vamp use dim set to less than one (interprets as a percentage)
+```python
+vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
+```
 
 ## Sparse TICA
 Litzinger, F., Boninsegna, L., Wu, H., Nüske, F., Patel, R., Baraniuk, R., et al. (2018). Rapid Calculation of Molecular Kinetics Using Compressed Sensing. Journal of Chemical Theory and Computation, 14(5), 2771–2783. [http://doi.org/10.1021/acs.jctc.8b00089](http://doi.org/10.1021/acs.jctc.8b00089)
