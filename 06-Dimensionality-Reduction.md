@@ -168,7 +168,7 @@ model selection for 1 millisecond of STED8 dynamics shows
 - Commute map does better than kinetic map
 - when using commute map tica lag time makes very little difference
 
-Shi Chen, Rafal P Wiewiora, et al. The dynamic conformational landscape of the protein methyltransferase SETD8. eLife 2019;8:e45403 DOI: 10.7554/eLife.45403
+Shi Chen, Rafal P Wiewiora, et al. The dynamic conformational landscape of the protein methyltransferase SETD8. eLife 2019;8:e45403. https://doi.org/10.7554/eLife.45403
 
 if using vamp with kinetic map, select vamp lag time by using VAMP2 score on MSM
 
