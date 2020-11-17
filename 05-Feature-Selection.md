@@ -59,6 +59,4 @@ Noe Lab has suggested:
 Combined distance transformation and flexible torsions. where they concatenate the transformed distance feature e
 −d with the flexible torsions
 
-<p align="center">
-   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/feature_selection_ffproteins.png" width="950">   
-</p>  
+![feature comparison](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/feature_selection_ffproteins.png) 
