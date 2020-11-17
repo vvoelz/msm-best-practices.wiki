@@ -25,12 +25,12 @@ Brooke E. Husic, Robert T. McGibbon, Mohammad M. Sultan, and Vijay S. Pande. Opt
 ## How many clusters should I use?
 
 Use VAMP2 score to identify the ideal number of clusters
-
-### pyemma's msm.score_cv() function is shuffle split under the hood
-it also cuts trajectories into really small pieces   
-
+  
 example:   
 https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/find_num_clusters_09.py
+
+### pyemma's msm.score_cv() function is shuffle split under the hood
+it also cuts trajectories into really small pieces 
 
 ```python
 # TODO: this could me moved to msmtools.dtraj
