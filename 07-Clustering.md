@@ -9,6 +9,7 @@ There are two sources of error when clustering
 - Discretization Error - comes from a poor description of the conformational space. Happens when there are too few clusters or when clusters don't capture the slow degrees of freedom
 - Statistical Error - comes from having a few noisy samples. Happens when there are to many clusters or not enough data
 
+![error](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/clustering/descrete_error.png)
 
 ## picking a number of clusters
 ### pyemma's msm.score_cv() function is shuffle split under the hood
