@@ -39,6 +39,7 @@ print('new distances size:', new_dists.shape)
 
 out = np.zeros((len(new_dists), 2), dtype=np.int16)
 label = feat.describe()
+#Grab residue number from description to save
 for i,j in enumerate(new_dists):
     tmp = label[j].split()
     out[i,0] = int(tmp[4])
