@@ -184,6 +184,8 @@ vamp = coor.vamp(data=data, lag=10, scaling='km', dim=0.9)
 ```
 
 ## Sparse TICA
+Can help make your TICA components easier to interpret but, has not been used much recently
+
 Litzinger, F., Boninsegna, L., Wu, H., Nüske, F., Patel, R., Baraniuk, R., et al. (2018). Rapid Calculation of Molecular Kinetics Using Compressed Sensing. Journal of Chemical Theory and Computation, 14(5), 2771–2783. [http://doi.org/10.1021/acs.jctc.8b00089](http://doi.org/10.1021/acs.jctc.8b00089)
 
 McGibbon, R. T., Husic, B. E., & Pande, V. S. (2017). Identification of simple reaction coordinates from complex dynamics. The Journal of Chemical Physics, 146(4), 044109–16. [http://doi.org/10.1063/1.4974306](http://doi.org/10.1063/1.4974306)
