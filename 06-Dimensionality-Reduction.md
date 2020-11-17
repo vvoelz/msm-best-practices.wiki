@@ -17,6 +17,8 @@ Perez-Hernandez, G., Paul, F., Giorgino, T., De Fabritiis, G., & Noé, F. (2013)
 
 On folding, Sometimes it's much better, sometimes it's similar to PCA or no dimensionality reduction, but it's never worse
 
+Brooke E. Husic, Robert T. McGibbon, Mohammad M. Sultan, and Vijay S. Pande. Optimized parameter selection reveals trends in Markov state models for protein folding. The Journal of Chemical Physics 145, 194103 (2016). http://dx.doi.org/10.1063/1.4967809
+
 ### Problems with TICA
 <p align="center">
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_reversibly.png" width="650">   
