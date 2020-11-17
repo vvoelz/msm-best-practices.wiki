@@ -100,6 +100,16 @@ bs_trj = coor.source(files, features=feat_bs, stride=2)
 ```
 ![caro near binding site](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/folD_near_binding_site.png)
 
+   * Residue Minimum Distance
+      * May capture sidechain contacts that don't capture a large change in alpha carbon
+      * When the closest atom switches it may cause a jump in the trajectory
+
+```python
+feat = coor.featurizer(bound_gro)
+min_dis = feat.add_residue_mindist(residue_pairs='all', scheme='closest-heavy', ignore_nonprotein=False)
+min_dis_trj = coor.source(files, features=min_dis, stride=2)
+```
+
 ### metrics for finding binding events
    * Aligning all frames to the protein backbone then taking the RMSD of the ligand heavy atoms compared to the bound state (what I’m calling external RMSD of the ligand)
       * Captures both rotational and translational movement where center of mass would only capture translational
