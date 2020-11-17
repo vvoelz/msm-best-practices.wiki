@@ -29,6 +29,9 @@ Use VAMP2 score to identify the ideal number of clusters
 ### pyemma's msm.score_cv() function is shuffle split under the hood
 it also cuts trajectories into really small pieces   
 
+example:   
+https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/find_num_clusters_09.py
+
 ```python
 # TODO: this could me moved to msmtools.dtraj
 def blocksplit_dtrajs(dtrajs, lag=1, sliding=True, shift=None):
