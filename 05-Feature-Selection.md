@@ -60,5 +60,5 @@ Combined distance transformation and flexible torsions. where they concatenate t
 −d with the flexible torsions
 
 <p align="center">
-   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/feature_selection_ffproteins.png" width="750">   
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/featurization/feature_selection_ffproteins.png" width="950">   
 </p>  
