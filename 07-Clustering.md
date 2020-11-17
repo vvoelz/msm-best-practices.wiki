@@ -1,7 +1,14 @@
 # Clustering
 MSMs are made using discrete states, so the conformational space must be clustered into states
 ![cluster to descrete](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/clustering/cluster_to_descrete.png)
+
 *The high demential trajectory is clustered into discrete states and can not be represented in 1 dimension (cluster state) Prinz et al. J Chem Phys. 2011*
+
+## Sources of Error
+There are two sources of error when clustering
+- Discretization Error - comes from a poor description of the conformational space. Happens when there are too few clusters or when clusters don't capture the slow degrees of freedom
+- Statistical Error - comes from having a few noisy samples. Happens when there are to many clusters or not enough data
+
 
 ## picking a number of clusters
 ### pyemma's msm.score_cv() function is shuffle split under the hood
