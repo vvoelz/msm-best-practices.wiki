@@ -27,6 +27,7 @@ dist_data = coor.source(files, features=feat)
 ```python
 dis_cutoff = 1.2 # 1.2 nm
 std_cutoff = 0.03 # nm
+outfile = 'outfile'
 
 data_cat = np.concatenate(dist_data)
 
