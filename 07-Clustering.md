@@ -18,7 +18,13 @@ There are two sources of error when clustering
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/clustering/cluster_method.png" width="550">   
 </p>
 
-## picking a number of clusters
+When performing TICA first the clustering method makes almost no difference.
+
+Brooke E. Husic, Robert T. McGibbon, Mohammad M. Sultan, and Vijay S. Pande. Optimized parameter selection reveals trends in Markov state models for protein folding. The Journal of Chemical Physics 145, 194103 (2016). http://dx.doi.org/10.1063/1.4967809
+
+## How many clusters should I use?
+
+
 ### pyemma's msm.score_cv() function is shuffle split under the hood
 it also cuts trajectories into really small pieces   
 
