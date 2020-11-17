@@ -92,6 +92,9 @@ def cvsplit_dtrajs(dtrajs):
         from pyemma.msm.estimators._dtraj_stats import blocksplit_dtrajs
         return blocksplit_dtrajs(dtrajs, lag=self.lag, sliding=sliding)
 
+
+class _MSMEstimator(_Estimator, _MSM):
+
     def score_cv(self, dtrajs, n=10, score_method=None, score_k=None):
         """ Scores the MSM using the variational approach for Markov processes [1]_ [2]_ and crossvalidation [3]_ .
         Divides the data into training and test data, fits a MSM using the training
