@@ -13,6 +13,11 @@ There are two sources of error when clustering
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/clustering/descrete_error.png" width="550">   
 </p>
 
+## What clustering method should I use?
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/clustering/cluster_method.png" width="550">   
+</p>
+
 ## picking a number of clusters
 ### pyemma's msm.score_cv() function is shuffle split under the hood
 it also cuts trajectories into really small pieces   
