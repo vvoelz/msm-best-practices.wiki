@@ -20,7 +20,7 @@ VAMP score paper: Wu, H., Noé, F. Variational Approach for Learning Markov Proc
 ## Cross validation Theory
 ### 50:50 shuffle split
 50:50 shuffle split is the best cross validation technique for 50 or fewer observations of your process of interest   
-randomly selection 50% of trajectories without replacement (trajectories of roughly equal length) to be part of the test set, and the other half is part of the validation set. This is repeated 5 or more times  
+randomly selection 50% of trajectories without replacement (trajectories of roughly equal length) to be part of the train set, and the other half is part of the validation set. This is repeated 5 or more times  
 
 ### K-fold cross validation   
 eg. 5-fold - trajectories are split into 5 equal size groups   
