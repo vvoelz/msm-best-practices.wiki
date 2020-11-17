@@ -10,6 +10,14 @@ Perez-Hernandez, G., Paul, F., Giorgino, T., De Fabritiis, G., & Noé, F. (2013)
 
 ![tica vs pca](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/tica/tica_vs_pca.png)
 
+### How much better is my model when I use tica?
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_better_on_gmrq.png" width="650">   
+</p>
+
+On folding, Sometimes it's much better, sometimes it's similar to PCA or no dimensionality reduction, but it's never worse
+
+### Problems with TICA
 <p align="center">
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_reversibly.png" width="650">   
 </p>
