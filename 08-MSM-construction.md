@@ -1,4 +1,5 @@
 ## What do you get from an MSM
+![four well](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/msm/four_well_text.png)
 
 ## Counting transition with a Sliding window
 sliding window - A trajectory of length T will have 𝑇−𝜏 counts at time indexes   
