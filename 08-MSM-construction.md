@@ -23,3 +23,9 @@ http://publications.imp.fu-berlin.de/1699/1/autocorrelation_counts.pdf
 - greatly reduces autocorrelations can cause systematic error
 - recommended when making Bayesian MSMs
 
+## OOM Theory
+OOM reweighing uses observable operator model (OOM) theory to derive an unbiased estimator for the MSM transition matrix that corrects for the
+effect of starting out of equilibrium, even when short lag times are used
+
+Feliks Nüske, Hao Wu, Jan-Hendrik Prinz,  Christoph Wehmeyer, Cecilia Clementi, and  Frank Noé. Markov state models from short non-equilibrium simulations—Analysis and correction of estimation bias. J. Chem. Phys. 146, 094104 (2017); https://doi.org/10.1063/1.4976518
+
