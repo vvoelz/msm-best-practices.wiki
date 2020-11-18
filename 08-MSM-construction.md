@@ -1,10 +1,24 @@
 ## What do you get from an MSM
 
-## Sliding window
-sliding   
-(0→𝜏),(1→𝜏+1),...,(𝑇−𝜏−1→𝑇−1)
+## Counting transition with a Sliding window
+sliding window - A trajectory of length T will have 𝑇−𝜏 counts at time indexes   
+(0→𝜏),(1→𝜏+1),...,(𝑇−𝜏−1→𝑇−1)   
+- maximizing the number of transitions which minimizes statistical error   
+- maximizes the change of a fully connected MSM
+- autocorrelations can cause systematic error
+- recommended when making final MSM
 
-sample   
+sample - A trajectory of length T will have 𝑇/𝜏 counts at time indexes   
 (0→𝜏),(𝜏→2𝜏),...,(((𝑇/𝜏)−1)𝜏→𝑇)
+- minimizes the number of transitions which maximizes statistical error
+- minimizes the change of a fully connected MSM
+- greatly reduces autocorrelations can cause systematic error
+- recommended when calculating error or uncertainty
 
-effective
+effective counts - Uses a sliding window but reduces the weights of each Count by the Statistical inefficiency (1 + 2*Damped autocorrelation time)   
+http://publications.imp.fu-berlin.de/1699/1/autocorrelation_counts.pdf   
+- best of both worlds
+- maximizes the change of a fully connected MSM
+- greatly reduces autocorrelations can cause systematic error
+- recommended when making Bayesian MSMs
+
