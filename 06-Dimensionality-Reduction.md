@@ -72,6 +72,19 @@ James McCarty and Michele Parrinello. A variational conformational dynamics appr
 binding example:   
 Z. Faidon Brotzakis and Michele Parrinello. Enhanced Sampling of Protein Conformational Transitions via Dynamically Optimized Collective Variables. J. Chem. Theory Comput. 2019, 15, 2, 1393–1398. https://doi.org/10.1021/acs.jctc.8b00827
 
+Some non-linear and  machine learning dimensionality reduction techniques like:   
+
+DMD, TICA, AMUSE
+Ulam's method
+EDMD, kernel EDMD, generator EDMD
+SINDy
+kernel PCA, kernel CCA
+CMD
+SEBA
+
+can be found here: https://github.com/sklus/d3s
+maintained by Stefan Klus
+
 ## Eigenvector scaling
 ### Kinetic Map
 kinetic distance metric for irreducible Markov processes that quantifies how slowly molecular conformations interconvert   
