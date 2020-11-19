@@ -23,6 +23,21 @@ http://publications.imp.fu-berlin.de/1699/1/autocorrelation_counts.pdf
 - greatly reduces autocorrelations can cause systematic error
 - recommended when making Bayesian MSMs
 
+## Estimators
+###Maximum liklihood
+
+### Row normalized counts
+
+##### Bowman Lab style
+is to use 1/N_clusters pseudo-count, Row normalized counts, no detail balance, no ergodic trimming
+
+Described to me by Justin Porter as starting with a flat landscape where everything is connected, each count digs down in the energy landscape
+
+### Transpose
+
+### Bayesian estimator
+
+
 ## OOM Theory
 OOM reweighing uses observable operator model (OOM) theory to derive an unbiased estimator for the MSM transition matrix that corrects for the
 effect of starting out of equilibrium, even when short lag times are used
