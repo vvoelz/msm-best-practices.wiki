@@ -26,7 +26,7 @@ bmm = msm.bayesian_markov_model(dtrajs, lag, reversible=True, count_mode='effect
 
 ## or for implied timescale plot
 
-its = msm.its(dtrajs, lags=50, nits=7, reversible=True, connected=True, weights='empirical', errors='bayes', nsamples=200)
+its = msm.its(dtrajs, lags=50, nits=7, reversible=True, errors='bayes', nsamples=200)
 
 from pyemma.plots import plot_implied_timescales
 
@@ -35,4 +35,6 @@ plot_implied_timescales(its, ax=ax, show_mle=True, show_mean=True, xlog=False, y
 fig.savefig(f'implied_timescale_50.pdf')
 ```
 
-![Bayesian error](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/msm/baysian_error.png)
+<p align="center">
+   <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/msm/baysian_error.png" width="550">   
+</p>
