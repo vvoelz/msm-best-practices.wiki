@@ -74,13 +74,7 @@ Z. Faidon Brotzakis and Michele Parrinello. Enhanced Sampling of Protein Conform
 
 Some non-linear and  machine learning dimensionality reduction techniques like:   
 
-DMD, TICA, AMUSE
-Ulam's method
-EDMD, kernel EDMD, generator EDMD
-SINDy
-kernel PCA, kernel CCA
-CMD
-SEBA
+DMD, TICA, AMUSE, Ulam's method, EDMD, kernel EDMD, generator EDMD, SINDy, kernel PCA, kernel CCA, CMD, SEBA   
 
 can be found here: https://github.com/sklus/d3s
 maintained by Stefan Klus
