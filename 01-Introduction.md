@@ -104,3 +104,6 @@ axes8[1][0].set_ylabel('IC 2', fontsize=16)
 axes8[1][0].set_xlabel('IC 1', fontsize=16)
 axes8[1][1].set_xlabel('IC 1', fontsize=16)
 fig8.tight_layout()
+```
+
+![four class](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/intro/seperate_vamp_space.png)
