@@ -82,6 +82,7 @@ for i in range(len(runs)):
 start_unbound = list(range(20))  # first 20 runs all start unbound
 bound_class = {}
 
+# label trajectories that start unbound and have a binding event and repeat for other classes
 for key, value in runs_dict.items():
     if value in start_unbound:
         if exrmsd_trj[key].min() < 0.45:
