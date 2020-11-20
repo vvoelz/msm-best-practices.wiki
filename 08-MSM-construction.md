@@ -24,7 +24,7 @@ http://publications.imp.fu-berlin.de/1699/1/autocorrelation_counts.pdf
 - recommended when making Bayesian MSMs
 
 ## Estimators
-###Maximum liklihood
+### Maximum liklihood
 
 ### Row normalized counts
 
