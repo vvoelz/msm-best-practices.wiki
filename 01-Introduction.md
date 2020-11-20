@@ -86,3 +86,21 @@ for key, value in runs_dict.items():
     if value in start_unbound:
         if exrmsd_trj[key].min() < 0.45:
             bound_class.update({key: 'utb'})
+
+## use to plot sepretly
+fig8, axes8 = plt.subplots(2,2, figsize=(12.8,9.6))
+for ax, bs in zip(axes8.flat, ['btb', 'btu', 'utb', 'utu']):
+    keys = []
+    for k,v in bound_class.items():
+        if v == bs:
+            keys.append(vamp_4skip5_sep_400_output[k])
+    cat = np.concatenate(keys)
+    pyemma_plots.plot_free_energy(cat[:,0], cat[:,1], ax=ax)
+    ax.set_title(bs, fontsize=16)
+    ax.set_xlim(-2.2, 2.2)
+    ax.set_ylim(-2.5,2.5)
+axes8[0][0].set_ylabel('IC 2', fontsize=16)
+axes8[1][0].set_ylabel('IC 2', fontsize=16)
+axes8[1][0].set_xlabel('IC 1', fontsize=16)
+axes8[1][1].set_xlabel('IC 1', fontsize=16)
+fig8.tight_layout()
