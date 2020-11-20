@@ -85,7 +85,7 @@ bound_class = {}
 for key, value in runs_dict.items():
     if value in start_unbound:
         if exrmsd_trj[key].min() < 0.45:
-            bound_class.update({key: 'utb'})
+            bound_class.update({key: 'utb'})   # utb = unbound to bound
 
 ## use to plot separately
 fig8, axes8 = plt.subplots(2,2, figsize=(12.8,9.6))
