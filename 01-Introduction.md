@@ -69,3 +69,20 @@ clones_dict = {k:v for (k, v) in zip(range(total), np.concatenate(clones))}
 exrmsd_trj = coor.load(list(clones_dict.values()), features=exrmsd_feat1, stride=10)
 ```
 ### Using dictionaries to label trajectories 
+Labeling binding events using a dictionary can be useful for visualization and plotting
+
+```python
+runs_dict = {}    # count the number of clones in each run
+runs_counter = [0] * (len(runs) + 1)
+for i in range(len(runs)):
+    runs_counter[i + 1] = len(clones[i]) + runs_counter[i]
+    for j in range(runs_counter[i], runs_counter[i + 1]):
+        runs_dict[j] = i  
+
+start_unbound = list(range(20))  # first 20 runs all start unbound
+bound_class = {}
+
+for key, value in runs_dict.items():
+    if value in start_unbound:
+        if exrmsd_trj[key].min() < 0.45:
+            bound_class.update({key: 'utb'})
