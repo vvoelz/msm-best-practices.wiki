@@ -87,7 +87,7 @@ for key, value in runs_dict.items():
         if exrmsd_trj[key].min() < 0.45:
             bound_class.update({key: 'utb'})
 
-## use to plot sepretly
+## use to plot separately
 fig8, axes8 = plt.subplots(2,2, figsize=(12.8,9.6))
 for ax, bs in zip(axes8.flat, ['btb', 'btu', 'utb', 'utu']):
     keys = []
