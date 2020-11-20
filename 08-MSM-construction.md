@@ -33,6 +33,10 @@ Prinz et al. Markov models of molecular kinetics: Generation and validation. The
 
 ### Row normalized counts
 
+Bowman GR Zimmerman MI, Porter JR, Sun X, Silva RR. Choice of Adaptive Sampling Strategy Impacts State Discovery, Transition Probabilities, and the Apparent Mechanism of Conformational Changes. J Chem Theory Comput. 2018. https://doi.org/10.1021/acs.jctc.8b00500
+
+JR Porter, Maxwell I Zimmerman, Gregory R Bowman. Enspara: Modeling molecular ensembles with scalable data structures and parallel computing. The Journal of Chemical Physics. 2019. https://doi.org/10.1063/1.5063794
+
 ##### Bowman Lab style
 is to use 1/N_clusters pseudo-count, Row normalized counts, no detail balance, no ergodic trimming
 
