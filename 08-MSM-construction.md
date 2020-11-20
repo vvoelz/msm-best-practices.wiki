@@ -26,6 +26,11 @@ http://publications.imp.fu-berlin.de/1699/1/autocorrelation_counts.pdf
 ## Estimators
 ### Maximum liklihood
 
+![max like](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/msm/max_like.png)
+
+introduced in:   
+Prinz et al. Markov models of molecular kinetics: Generation and validation. The Journal of Chemical Physics 134, 174105 (2011); https://doi.org/10.1063/1.3565032
+
 ### Row normalized counts
 
 ##### Bowman Lab style
