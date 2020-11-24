@@ -17,6 +17,9 @@ GMRQ score paper: McGibbon, Robert T., and Vijay S. Pande. Variational cross-val
 
 VAMP score paper: Wu, H., Noé, F. Variational Approach for Learning Markov Processes from Time Series Data. J Nonlinear Sci 30, 23–66 (2020). [https://doi.org/10.1007/s00332-019-09567-y](https://doi.org/10.1007/s00332-019-09567-y)
 
+My code example of feature selection:   
+https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/feature_selection_03.py
+
 ## Cross validation Theory
 ### 50:50 shuffle split
 50:50 shuffle split is the best cross validation technique for 50 or fewer observations of your process of interest   
