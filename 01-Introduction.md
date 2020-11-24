@@ -108,3 +108,25 @@ fig8.tight_layout()
 ```
 
 ![four class](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/intro/seperate_vamp_space.png)
+
+### Save as you go
+many pyemma objects (eg. featurizer, tica, cluster, MSM object) have object.save() functions to save the object in its current state.   
+they also have object.write_to_hdf5() functions to save the transformed trajectories to a hdf5 file (an increasingly popular file format)
+
+here's an example on saving after tica, then reloading the data to cluster
+```python
+import pyemma.coordinates as coor
+import pyemma
+
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True)
+
+tica.save('tica_object.h5') # save the object if you want all functionality 
+
+tica.write_to_hdf5('tica_trajectories.h5')
+
+## in new script or at a later time
+
+tica_data = coor.load('tica_trajectories.h5') # load this to plot or cluster
+
+tica_object = pyemma.load('tica_object.h5') # load this if you need to maybe use tica_object.transform(new_data) to transform new trajectories (or a different system) into the same tica space to compare
+```
