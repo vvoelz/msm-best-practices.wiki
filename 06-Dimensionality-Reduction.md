@@ -24,7 +24,7 @@ Brooke E. Husic, Robert T. McGibbon, Mohammad M. Sultan, and Vijay S. Pande. Opt
    <img src="https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/dimentionality_reduction/tica_reversibly.png" width="650">   
 </p>
 
-Short equilibrium trajectories can cause TICA to miss slow degrees of freedom that do not contain transitions in both directions   
+Short non equilibrium trajectories can cause TICA to miss slow degrees of freedom that do not contain transitions in both directions   
 
 Hao Wu, Feliks Nüske, Fabian Paul, Stefan Klus,  Péter Koltai, and  Frank Noé. Variational Koopman models: Slow collective variables and molecular kinetics from short off-equilibrium simulations. J. Chem. Phys. 146, 154104 (2017); https://doi.org/10.1063/1.4979344
 
