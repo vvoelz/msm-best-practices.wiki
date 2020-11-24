@@ -118,7 +118,7 @@ here's an example on saving after tica, then reloading the data to cluster
 import pyemma.coordinates as coor
 import pyemma
 
-tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True)
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
 
 tica.save('tica_object.h5') # save the object if you want all functionality 
 
