@@ -155,3 +155,15 @@ class _MSMEstimator(_Estimator, _MSM):
             scores.append(s)
         return _np.array(scores)
 ```
+
+### Pulling out the closest frame to the cluster center in K-means
+
+I use this function from MSMBuilder   
+https://github.com/msmbuilder/msmbuilder/blob/master/msmbuilder/utils/nearest.py
+
+Cut and paste so you don't have to install all of msmbuilder:   
+https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/util/util.py
+
+use KDTree function:   
+https://github.com/jgpattis/Desres-sars-cov-2-apo-mpro/blob/master/pull_out_structure_08.py
+
