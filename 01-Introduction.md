@@ -111,7 +111,7 @@ fig8.tight_layout()
 
 ### Save as you go
 many pyemma objects (eg. featurizer, tica, cluster, MSM object) have object.save() functions to save the object in its current state.   
-they also have object.write_to_hdf5() functions to save the transformed trajectories to a hdf5 file (an increasingly popular file format)
+they also have object.write_to_hdf5() functions to save the transformed trajectories to a hdf5 file (an increasingly popular binary file format)
 
 here's an example on saving after tica, then reloading the data to cluster
 ```python
