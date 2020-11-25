@@ -130,3 +130,23 @@ tica_data = coor.load('tica_trajectories.h5') # load this to plot or cluster
 
 tica_object = pyemma.load('tica_object.h5') # load this if you need to maybe use tica_object.transform(new_data) to transform new trajectories (or a different system) into the same tica space to compare
 ```
+Alternatively you can save the transformed trajectories as numpy arrays   
+This allows loading one trajectory at a time
+```python
+import pyemma.coordinates as coor
+import pyemma
+import numpy as np
+
+tica = coor.tica(data=data, lag=10, kinetic_map=False, commute_map=True, var_cutoff=0.9)
+tica_output = tica.get_output()
+
+for i in range(len(tica_output)):
+    with open(f'tica_output_{i:03d}.npy','wb') as handle:            # {i:03d} turns i into a 3 digit number starting with 0s
+        np.save(handle, tica_output[i])
+
+## in a second script or at a later time
+
+tica_data = [coor.load(f'tica_output_{i:03d}.npy') for i in range(100)]
+## or   
+tica_data = [np.load(open(f'tica_output_{i:03d}.npy',"rb")) for i in range(100)]
+```
