@@ -80,6 +80,7 @@ can be found here: https://github.com/sklus/d3s
 maintained by Stefan Klus
 
 ## Eigenvector scaling
+scaling the eigenvectors output by tica weights the importance of each dimension
 ### Kinetic Map
 kinetic distance metric for irreducible Markov processes that quantifies how slowly molecular conformations interconvert   
 The eigenvectors are scaled by the eigenvalues:   
