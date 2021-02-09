@@ -12,6 +12,7 @@
       * more likely than alpha carbon distance to capture sidechain conformational change
       * fast sidechain conformational changes may add noise and make detecting slow backbone motions more difficult
       * the jumps occurring as the closest atom changes could cause artifacts
+      * takes longer to calculate than alpha carbon distances
    * Pairwise distances between alpha and beta carbons
       * Including beta carbons captures parallel to antiparallel beta sheet transitions
       * Downside – pairwise distances gives an unusably large number of features on larger proteins
@@ -28,6 +29,8 @@ dist_data = coor.source(files, features=feat)
 ```
 
    * Filtering out pairs of residues who never come close to each other or that never change can reduce the number of features
+      * Filtering out pairs of residues where the distance never changes may reduces features from areas with no conformational changes
+         * Small conformational changes that are functionally relevant have been reported (Ward et al. 2020, https://www.biorxiv.org/content/10.1101/2020.07.01.182725v2.full)
 
 ```python
 dis_cutoff = 1.2 # 1.2 nm
