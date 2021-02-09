@@ -7,6 +7,11 @@
 
 ## Featurization: Common choices for folding or conformational change
    * Pairwise distances between alpha carbons
+      * Downside - may miss sidechain conformational changes
+   * Residue minimum heavy atom distance
+      * more likely than alpha carbon distance to capture sidechain conformational change
+      * fast sidechain conformational changes may add noise and make detecting slow backbone motions more difficult
+      * the jumps occurring as the closest atom changes could cause artifacts
    * Pairwise distances between alpha and beta carbons
       * Including beta carbons captures parallel to antiparallel beta sheet transitions
       * Downside – pairwise distances gives an unusably large number of features on larger proteins
