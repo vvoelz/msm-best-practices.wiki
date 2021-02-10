@@ -40,12 +40,15 @@ JR Porter, Maxwell I Zimmerman, Gregory R Bowman. Enspara: Modeling molecular en
 ##### Bowman Lab style
 is to use 1/N_clusters pseudo-count, Row normalized counts, no detail balance, no ergodic trimming
 
-Described to me by Justin Porter as starting with a flat landscape where everything is connected, each count digs down in the energy landscape
+Is like starting with a flat landscape where everything is connected, each count digs down in the energy landscape
 
 ### Transpose
 
+Uses a direct symmetrization of the expected number of counts
+
 ### Bayesian estimator
 
+estimates a distribution of transition matrices instead of a single transition matrix using Metropolis Markov chain Monte Carlo
 
 ## OOM Theory
 OOM reweighing uses observable operator model (OOM) theory to derive an unbiased estimator for the MSM transition matrix that corrects for the
