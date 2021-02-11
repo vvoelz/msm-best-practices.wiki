@@ -37,10 +37,12 @@ Bowman GR Zimmerman MI, Porter JR, Sun X, Silva RR. Choice of Adaptive Sampling 
 
 JR Porter, Maxwell I Zimmerman, Gregory R Bowman. Enspara: Modeling molecular ensembles with scalable data structures and parallel computing. The Journal of Chemical Physics. 2019. https://doi.org/10.1063/1.5063794
 
-##### Bowman Lab style
-is to use 1/N_clusters pseudo-count, Row normalized counts, no detail balance, no ergodic trimming
+often used in conjunction with:    
+ 1/N_clusters pseudo-count, no detail balance, no ergodic trimming
 
 Is like starting with a flat landscape where everything is connected, each count digs down in the energy landscape
+
+has shown more accurate and less noisy populations and kinetics on a model system
 
 ### Transpose
 
