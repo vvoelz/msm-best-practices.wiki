@@ -14,7 +14,7 @@ but how should we do it?
          * you can capture your process of interest in high resolution   
          * you can potentially filter out noise from distant regions on your protein uninvolved in your process of interest
          * you may miss global conformational changes
-         * you may miss alosteric connections between your area of interest and distant areas of the protein
+         * you may miss allosteric connections between your area of interest and distant areas of the protein
    * Laplacian score
       * Laplacian score and genetic algorithm may be a better method for filtering distances
       * code uses msmbuilder and gmrq score on MSM, could be updated to pyemma with vamp-2 score on VAMP dimensionality reduction
