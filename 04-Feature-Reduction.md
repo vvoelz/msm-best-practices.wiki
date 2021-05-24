@@ -20,6 +20,11 @@ but how should we do it?
       * code uses msmbuilder and gmrq score on MSM, could be updated to pyemma with vamp-2 score on VAMP dimensionality reduction
       * paper: Anu George, Madhura Purnaprajna, Prashanth Athri​. "Laplacian score and genetic algorithm based automatic feature selection for Markov State Models in adaptive sampling based molecular dynamics" PeerJ Physical Chemistry. 2020. [https://peerj.com/articles/pchem-9/](https://peerj.com/articles/pchem-9/)
       * code: [https://github.com/anuginu/MSM_latest](https://github.com/anuginu/MSM_latest)
+   * Using cooperative motions
+      * In enzymes (and potentially other binding problems) the "interesting" parts of the protein are the active site and any other parts of the protein that has cooperative motions with the binding site (as they could allostericly regulate the active site)
+       * Pairwise residues with cooperative motions could be found using mutual information using:
+          * MDEntropy: [https://github.com/msmbuilder/mdentropy](https://github.com/msmbuilder/mdentropy)
+          * CARDS: calculate holistic MI, then lump to residues: [https://github.com/bowman-lab/enspara/tree/master/enspara/cards](https://github.com/bowman-lab/enspara/tree/master/enspara/cards)
    * AMINO
       * The idea here is that not all features carry significantly different information, and with an appropriate distance function, we can identify groups of features carrying similar information, then select a single feature from each cluster
       * I tested this on pentapeptide and it worked well to capture the top tica component but the information from the other tica components was lost (measured by VAMP score) (JGP)
