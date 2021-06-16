@@ -32,6 +32,9 @@ JGP - Jason G. Pattis
    * Statistical error vs discretion error
 8. [[08 MSM construction]]
 9. [[09 MSM validation]]
+    * Implied timescale test
+    * CK test
+    * percent retained after ergodic cutoff
 9. [[10 lumping]]
 10. [[11 Measuring uncertainty in observables]]
    * bootstrapping
