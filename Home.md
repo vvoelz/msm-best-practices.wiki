@@ -31,10 +31,11 @@ JGP - Jason G. Pattis
 7. [[07 Clustering]]
    * Statistical error vs discretion error
 8. [[08 MSM construction]]
-9. [[09 lumping]]
-10. [[10 Measuring uncertainty in observables]]
+9. [[09 MSM validation]]
+9. [[10 lumping]]
+10. [[11 Measuring uncertainty in observables]]
    * bootstrapping
    * Bayesian MSMs
-11. [[11 Advanced topics]]
+11. [[12 Advanced topics]]
    * Hidden Markov models
    * TRAM
