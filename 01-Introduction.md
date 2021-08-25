@@ -31,7 +31,12 @@
 ## Python basics and tricks to make things easier
 
 ### Loading folding@home trajectories into python
-Concatenate trajectories, then align, using gromacs tools in a bash script   
+Concatenate trajectories, then align, using gromacs tools in a bash script    
+in the echo line; I am passing index groups to trjconv.     
+The first is for alignment; I pass 1 for protein     
+The second is for which atoms to keep, I pass 24 for protein and ligand     
+for protein only systems "1\n1\n" would align to protein, and keep only protein     
+
 ```bash
 #!/bin/bash
   
