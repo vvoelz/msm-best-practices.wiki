@@ -16,7 +16,9 @@ but how should we do it?
          * you may miss global conformational changes
          * you may miss allosteric connections between your area of interest and distant areas of the protein
    * Nystrom tica
-      * Nystrom tica 
+      * Nystrom tica is an approximation for the generalized eigenvalue problem the covariance matrix is made in pieces and therefor doesn't require the same amount of RAM as regular tica and can also reduce the number of features used in the optput
+      * theory paper: https://pubs.acs.org/doi/10.1021/acs.jctc.8b00089
+      * totorial: https://github.com/vvoelz/msm-best-practices/blob/main/Nystrom_tica_tutorial.ipynb
    * Laplacian score
       * Laplacian score and genetic algorithm may be a better method for filtering distances
       * code uses msmbuilder and gmrq score on MSM, could be updated to pyemma with vamp-2 score on VAMP dimensionality reduction
