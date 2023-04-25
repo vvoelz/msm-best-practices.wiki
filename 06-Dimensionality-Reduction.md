@@ -1,6 +1,6 @@
 # Dimensionality Reduction
 
-## Tica
+## TICA
 Uses a covariance matrix and a time-lagged covariance matrix to find the most slowly de-correlating degrees of freedom   
 
 papers:   
