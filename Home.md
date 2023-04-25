@@ -22,7 +22,7 @@ JGP - Jason G. Pattis
 4. [[04 Feature reduction]]
 5. [[05 Feature Selection]]
 6. [[06 Dimensionality reduction]]
-   * TICA
+   * [TICA](06-Dimensionality-Reduction#TICA)
    * VAMP
    * Other options
    * How many tica components should I use?
