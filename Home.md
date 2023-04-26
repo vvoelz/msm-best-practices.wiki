@@ -14,6 +14,7 @@ We hope it will serve as a store of collected wisdom, and provide concrete examp
 opinions which are not yet strongly supported by the literature or antidotal evidence will be marked by initials  
 JGP - Jason G. Pattis
 
+
 # Outline
 1. [[01 Introduction]]
    - MSM's What are they?
