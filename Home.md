@@ -1,9 +1,15 @@
-# Welcome to the msm-best-practices wiki!
-## MSM Construction: Theory and best practices
+# Welcome to the msm-best-practices wiki
 
-This will complement the pyEMMA tutorials and some things covered there will not be covered here  
-Before starting please look at the pyEMMA tutorials at:  
-[http://emma-project.org/latest/tutorial.html](http://emma-project.org/latest/tutorial.html)
+## Purpose 
+
+This wiki is designed to orient newcomers to the theory and practice of constructing Markov models of molecular dynamics.
+We hope it will serve as a store of collected wisdom, and provide concrete examples of specific topics to supplement existing tutorials and articles.  
+
+## Where to Start
+
+* Read some good [[Review Papers]] on Markov Model approaches
+* Check out several existing [[Tutorials]]
+
 
 opinions which are not yet strongly supported by the literature or antidotal evidence will be marked by initials  
 JGP - Jason G. Pattis
