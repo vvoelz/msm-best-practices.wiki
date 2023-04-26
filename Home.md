@@ -22,7 +22,7 @@ JGP - Jason G. Pattis
    - python basics and tricks to make things easier
 2. [[02 Mathematical concepts behind MSMs]] 
     * [Discrete-time Markov processes](02-Mathematical-concepts-behind-MSMs#Discrete-time-Markov-processes)
-    * [The continuous-time master equation]](02-Mathematical-concepts-behind-MSMs#the-continuous-time-master-equation)
+    * [The continuous-time master equation](02-Mathematical-concepts-behind-MSMs#the-continuous-time-master-equation)
     * [Variational Approach to Conformational Dynamics](02-Mathematical-concepts-behind-MSMs#the-Variational-Approach-to-Conformational-Dynamics) 
 3. [[03 Featurization]]
    * Common choices for folding or conformational change
