@@ -177,9 +177,11 @@ There also a relatively recent field called [Network Theory](https://en.wikipedi
 
 
 
-# Relation to continuous-time master equation
+# The continuous-time master equation
 
 See: [Notes_on_master_equation_kinetics.pdf](https://github.com/vvoelz/msm-best-practices/blob/main/images_for_wiki/math_background/notes-on-chemical-master-eq/Notes_on_master_equation_kinetics.pdf)
+
+
 
 # References
 
