@@ -1,3 +1,19 @@
+* [The Chemical Master Equation](#The-chemical-master-equation)
+    * [A two-state master equation](A-two-state-master-equation)
+    * [A many-state master equation](A-many-state-master-equation)
+    * [Solving the chemical master equation](#solving-the-chemical-master-equation)
+* [Reconciling experimental and theoretical kinetic models](#reconciling-experimental-and-theoretical-kinetic-models)
+* [Relation between Discrete-time Markov models and the master equation](#relation-between-discrete-time-markov-models-and-the-master-equation)
+    * [Discrete-time Markov models](#discrete-time-markov-models)
+    * [The relationship between the transition matrix and rate matrix](#the-relationship-between-the-transition-matrix-and-rate-matrix) 
+    * $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors
+* Appendix
+    * Left and Right Eigenvectors
+    * Using left and right eigenvectors in the master equation solution
+***
+
+
+
 # The Chemical Master Equation
 
 The **chemical master equation** describes the time evolution of the populations of multiple chemical species, based on their rates of interconversion:
@@ -248,7 +264,9 @@ From a practical standpoint, transition probabilities $T_{ji}$ are much more eas
 <br><em>Figure 6. An example of a discrete-time Markov model </em>
 <p>
 
-## What is the relationship between $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$? ##
+## The relationship between the transition matrix and rate matrix ##
+
+What is the relationship between $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$?
 
 Consider the time-evolution of populations according to the master equation $\frac{d}{dt}\mathbf{p}(t) = \mathbf{K} \mathbf{p}$. After some small time interval $\delta t << \tau$ has elapsed, the populations have changed by
 
