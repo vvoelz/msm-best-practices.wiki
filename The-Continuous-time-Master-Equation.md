@@ -12,6 +12,7 @@ As a simple example, let's first consider the case when $n=2$. Here, there are t
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/123431/234586688-15d6fa62-7405-4015-93fa-3d58e065b001.png">
+<br><em>Figure 1. A two-state kinetic model</em>
 </p>
 
 
@@ -135,37 +136,36 @@ $$ \mathbf{p}(t) = \sum_{i=1}^n [\psi^L_i \cdot  \mathbf{p}(0)] \psi^R_i \exp (\
 
 where $\psi_i^R$ and $\psi_i^L$ are the right and left eigenvectors (respectively) of $\mathbf{K}$ .  
 
+
 ## The time-evolution of state populations is a superposition of relaxation eigenmodes
 
 In the previous section (and [Appendix](#Appendix)), we find that the complete solution is the sum
 
 $$ \boxed{ \mathbf{p}(t) = \sum_{i=1}^n [\psi^L_i \cdot  \mathbf{p}(0)] \psi^R_i \exp (\lambda_i t) } $$
 
-The interpretation of this solution is a \textbf{superposition of relaxation eigenmodes}. The right eigenvectors of $\mathbf{K}$ give the shape of each eigenmode; the projection of the initial populations onto each \textit{left} eigenvector, $[\psi^L_i \cdot  \mathbf{p}(0)]$, give the \textbf{amplitude} of each relaxation; and the eigenvalues $\lambda_i$ give the \textbf{rate} of each relaxation.
+The interpretation of this solution is a **superposition of relaxation eigenmodes**. The right eigenvectors of $\mathbf{K}$ give the shape of each eigenmode; the projection of the initial populations onto each *left* eigenvector, $[\psi^L_i \cdot  \mathbf{p}(0)]$, give the **amplitude** of each relaxation; and the eigenvalues $\lambda_i$ give the **rate** of each relaxation.
 
 We have already seen in two-state example that one of the eigenvalues of $\mathbf{K}$ is $\lambda_1 = 0$.  It can be proven (not here) that the remaining eigenvalues of  $\mathbf{K}$ are all \textit{less} that zero, and can be ordered 
-\[
-\lambda_1 > \lambda_2 > ... > \lambda_n.
-\]
+
+$$ \lambda_1 > \lambda_2 > ... > \lambda_n. $$
+
 This means that in the limit of $t \rightarrow \infty$, all the relaxation eigenmodes decay to zero, except for the first eigenmode:
-\[
-\lim_{t \rightarrow \infty} \mathbf{p}(t) =  [\psi^L_1 \cdot  \mathbf{p}(0)] \psi^R_1 
-\]
-The first eigenmode $\psi_1^R$ thus proportional to the equilibrium populations, $\mathbf{p}_{eq}$.  In fact, it is typical to define $\psi^R_1 = \mathbf{p}_{eq}$, in which case we also define $\psi^L_1 = (1,1,...,1)$ to maintain the orthogonality of $\psi^L_1$ and $\psi^R_1$. 
+
+$$ \lim_{t \rightarrow \infty} \mathbf{p}(t) =  [\psi^L_1 \cdot  \mathbf{p}(0)] \psi^R_1 $$
+
+The first eigenmode $\psi_1^R$ thus proportional to the equilibrium populations, $\mathbf{p}_{eq}$.  In fact, it is typical to define $\psi^R_1 = \mathbf{p}_{eq}$, in which case we also need to define $\psi^L_1 = (1,1,...,1)$ to maintain the orthogonality of $\psi^L_1$ and $\psi^R_1$. 
 
 What do the other eigenmodes look like?  Let's consider a specific three-state example:
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/123431/234594327-a79f96ea-e0de-4b46-9f2c-387651d4c448.png">
+<br><em>Figure 2. A simple three-state kinetic model</em>
+</p>
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.6\textwidth]{three-state}
-\caption{\label{fig:three-state}A simple three-state kinetic model}
-\end{center}
-\end{figure}
 
-This model is represented by the following non-zero rates: $k_{21}$ = 100 s$^{-1}$, $k_{12}$ = 200 s$^{-1}$, $k_{32}$ = 10 s$^{-1}$, $k_{23}$ = 1 s$^{-1}$, and a resulting rate matrix of 
-\[
-\mathbf{K} =
+This model is represented by the following non-zero rates: $k_{21}$ = 100 s<sup>-1</sup>, $k_{12}$ = 200 s<sup>-1</sup>, $k_{32}$ = 10 s<sup>-1</sup>, $k_{23}$ = 1 s<sup>-1</sup>, and a resulting rate matrix of 
+
+$$ \mathbf{K} =
  \begin{pmatrix}
   -\sum_{i \neq 1} k_{i1} & k_{12} & k_{13} \\
   k_{21} & -\sum_{i \neq 2}k_{i2} & k_{23} \\
@@ -174,88 +174,83 @@ This model is represented by the following non-zero rates: $k_{21}$ = 100 s$^{-1
   -100 & 200 & 0 \\
  100 & -210 & 1 \\
   0 & 10 & -1
- \end{pmatrix}\]
+ \end{pmatrix}  $$
 
-Using a numerical eigensolver, we find that the eigenvalues and eigenvectors of this model are
-\[
-\lambda_1 = 0 \text{ (s}^{-1}),  \lambda_2 = -4.238 \text{ (s}^{-1}),  \lambda_3 = -306.8 \text{ (s}^{-1}),  
-\]
-There is one \textit{stationary} eigenmode (the equilibirum state), and two \textit{relaxation} eigenmodes that relax on timescales of $\tau_2 = -1/\lambda_2$ = 0.236 s and $\tau_3 = -1/\lambda_3$ = 3.26 ms.
+Using a numerical eigensolver, we find that the eigenvalues and eigenvectors of this model are $\lambda_1$ = 0 s<sup>-1</sup>,  $\lambda_2$ = -4.238 s<sup>-1</sup>,  $\lambda_3$ = -306.8 s<sup>-1</sup>.
+ 
+There is one *stationary* eigenmode (the equilibrium state), and two *relaxation* eigenmodes which relax on timescales of $\tau_2 = -1/\lambda_2$ = 0.236 s and $\tau_3 = -1/\lambda_3$ = 3.26 ms.
 
 The eigenmodes can be characterized their shape, $\psi_i^R$ and their amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$.   The eigensolver gives the right eigenvectors as:
 
-\[
-\psi_1^R  = \begin{pmatrix} 0.19518  \\ 0.09759 \\ 0.97590 \end{pmatrix}, 
-\psi_2^R  = \begin{pmatrix} -0.54104  \\ -0.25906 \\ 0.80010 \end{pmatrix}, 
-\psi_3^R  = \begin{pmatrix} -0.69506  \\ 0.71856 \\ -0.02350 \end{pmatrix}, 
-\]
-But we have some choice in normalizing the left and right eigenvalues so that $(\psi^L_i)^T\psi_j^R = \delta_{ij}$; in particular it's useful normalize the elements of $\psi_1^R$ so it's equal to the equilibrium populations $\mathbf{p}_{eq}$ (making $\psi_1^L = (1,1,1)$. We also have some choice to flip the \textit{sign} of each pair of right and left eigenvalues, so that the amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$ will always be \textit{positive}.   That way, we can think of each eigenmode $\psi^R_i$ as having an initial positive amplitude, and decaying away over time.  
+
+$$ \psi_1^R  = \begin{pmatrix} 0.19518  \\ 0.09759 \\ 0.97590 \end{pmatrix}, 
+   \psi_2^R  = \begin{pmatrix} -0.54104  \\ -0.25906 \\ 0.80010 \end{pmatrix}, 
+   \psi_3^R  = \begin{pmatrix} -0.69506  \\ 0.71856 \\ -0.02350 \end{pmatrix}, $$
+
+But we have some choice in normalizing the left and right eigenvalues so that $(\psi^L_i)^T\psi_j^R = \delta_{ij}$; in particular it's useful normalize the elements of $\psi_1^R$ so it's equal to the equilibrium populations $\mathbf{p}_{eq}$ (making $\psi_1^L = (1,1,1)$. We also have some choice to flip the *sign* of each pair of right and left eigenvalues, so that the amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$ will always be *positive*.   That way, we can think of each eigenmode $\psi^R_i$ as having an initial positive amplitude, and decaying away over time.  
 
 Let's assume the initial populations at time $t=0$ is given by $\mathbf{p}(0) = (1,0,0)$, i.e. all the population is in state 1. In this case, we inspect the left eigenvectors given by the eigensolver, and flip the sign of both $\psi_i^L$ and $\psi_i^R$ if any of the amplitudes are negative.  We additionally scale the $\psi_i^L$ so that  $(\psi^L_i)^T\psi_j = \delta_{ij}$.
 
 After performing these modifications, we get a new set of eigenmodes and amplitudes:
 
-\[
-\psi_1^R  = \begin{pmatrix} 0.1538  \\ 0.0769  \\ 0.7692  \end{pmatrix}, 
-\psi_2^R  = \begin{pmatrix} 0.54104  \\ 0.25906 \\ -0.80010 \end{pmatrix}, 
-\psi_3^R  = \begin{pmatrix} 0.69506  \\ -0.71856 \\ 0.02350 \end{pmatrix}, 
-\]
 
-\[
-[\psi^L_1 \cdot  \mathbf{p}(0)] = 1, 
+$$ \psi_1^R  = \begin{pmatrix} 0.1538  \\ 0.0769  \\ 0.7692  \end{pmatrix}, 
+   \psi_2^R  = \begin{pmatrix} 0.54104  \\ 0.25906 \\ -0.80010 \end{pmatrix}, 
+   \psi_3^R  = \begin{pmatrix} 0.69506  \\ -0.71856 \\ 0.02350 \end{pmatrix}, $$$
+
+
+$$ [\psi^L_1 \cdot  \mathbf{p}(0)] = 1, 
 [\psi^L_2 \cdot  \mathbf{p}(0)] = 0.9749, 
-[\psi^L_3 \cdot  \mathbf{p}(0)] = 0.4585, 
-\]
+[\psi^L_3 \cdot  \mathbf{p}(0)] = 0.4585, $$
 
 This information is visually represented in the plot below:
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.8\textwidth]{relaxation-eigenmodes}
-\caption{\label{fig:relaxation-eigenmodes}Relaxation eigenmodes of the three-state kinetic model.}
-\end{center}
-\end{figure}
+<p align="center">
+<img src="https://user-images.githubusercontent.com/123431/234597136-adb19707-8523-4506-affa-6d46be92f4f9.png">
+<br><em>Figure 3. Relaxation eigenmodes of the three-state kinetic model.</em>
+<p>
 
-With this choice of normalization for the left and right eigenvalues, the eigenmodes are more physically meaningful.  The stationary eigenmode, $\psi_1^R  = (0.1538, 0.0769, 0.7692)$, gives the equilibrium populations.  At equilibrium, about 77\% of the population is in state 3.   For the non-stationary modes, the \textit{sign structure} of the eigenmode now shows the \textit{direction} that population is flowing over time, and over what timescale.  For example, from an inspection of the kinetic model in Figure \ref{fig:three-state}, one would predict that if all the population was in state 1 at $t=0$, , there would be a fast \textit{pre-equilibration} between states 1 and 2.  Indeed, the fastest relaxation eigenmode ($\tau_3 \sim 3.26$ ms) is dominated by components 1 and 2. The positive components (blue) show states for which population is leaving on this timescale, and the negative components show states where the population is entering.
+With this choice of normalization for the left and right eigenvalues, the eigenmodes are more physically meaningful:
+* The stationary eigenmode, $\psi_1^R  = (0.1538, 0.0769, 0.7692)$, gives the equilibrium populations.  At equilibrium, about 77\% of the population is in state 3.
+* For the non-stationary modes, the *sign structure* of the eigenmode now shows the *direction* that population is flowing over time, and over what timescale.  For example, from an inspection of the kinetic model in Figure 3 above, one would predict that if all the population was in state 1 at $t=0$, , there would be a fast **pre-equilibration** between states 1 and 2.  Indeed, the fastest relaxation eigenmode ($\tau_3 \sim 3.26$ ms) is dominated by components 1 and 2. **The positive components (blue) show states for which population is leaving on this timescale, and the negative components show states where the population is entering.**
 
-\section*{Reconciling experimental and theoretical kinetic models}
+# Reconciling experimental and theoretical kinetic models
 
-\paragraph{Separation of timescales.} A feature evident from Figure \ref{fig:relaxation-eigenmodes} is the clear separation in timescales corresponding to each relaxation eigenmode.  An experiment with limited time-resolution may be able to detect the relaxation on timescale $\tau_2 \sim 0.236$ s, but not the fast relaxation at $\tau_3 \sim 3.26$ ms.   In that case, the experimentalist would conclude a two-state kinetic mechanism, when in reality the situation is more complicated.    This reasoning is often invoked when comparing protein folding experiments to molecular simulations of folding dynamics.  Whereas simulations may identify many microscopic intermediates, experiments may only detect two-state folding behavior.  Figure \ref{fig:ww-eigenmodes} shows the eigenmodes and relaxation time scales for a 200-state kinetic model of WW domain protein folding dynamics. 
+**Separation of timescales.** A feature evident from Figure 3 is the clear separation in timescales corresponding to each relaxation eigenmode.  An experiment with limited time-resolution may be able to detect the relaxation on timescale $\tau_2 \sim 0.236$ s, but not the fast relaxation at $\tau_3 \sim 3.26$ ms.   In that case, the experimentalist would conclude a two-state kinetic mechanism, when in reality the situation is more complicated.    This reasoning is often invoked when comparing protein folding experiments to molecular simulations of folding dynamics.  Whereas simulations may identify many microscopic intermediates, experiments may only detect two-state folding behavior.  Figure 4 shows the eigenmodes and relaxation time scales for a 200-state kinetic model of WW domain protein folding dynamics. 
 
-\begin{figure}[htbp]
-\includegraphics[width=0.8\textwidth]{ww-eigenmodes}
-\caption{\label{fig:ww-eigenmodes}A 200-state kinetic model of WW domain protein folding dynamics, constructed from 200 $\mu$s of trajectory data generated on the Anton supercomputer. In order to visualize the relaxation eigenmodes, states are projected to an RMSD-to-native reaction coordinate.  Folding kinetics experiments have shown that  WW domain a two-state folding mechanism, while the simulation-based kinetic model predicts additional fast relaxations ($\sim$ 500 ns) due to the solvent exposure/burial of a tryptophan residue. Figure taken from:  Lane, T. J., et al. (2011). \textit{Journal of the American Chemical Society}, 133(45), 18413--18419. \url{http://doi.org/10.1021/ja207470h} }
-\end{figure}
+<p align="center">
+<img width="622" alt="ww-eigenmodes" src="https://user-images.githubusercontent.com/123431/234602279-04d9608e-0054-4780-acdb-60a640c9005d.png">
+<br><em>Figure 4. A 200-state kinetic model of WW domain protein folding dynamics, constructed from 200 $\mu$s of trajectory data generated on the Anton supercomputer. In order to visualize the relaxation eigenmodes, states are projected to an RMSD-to-native reaction coordinate.  Folding kinetics experiments have shown that  WW domain a two-state folding mechanism, while the simulation-based kinetic model predicts additional fast relaxations (~500 ns) due to the solvent exposure/burial of a tryptophan residue. Figure taken from:  Lane, T. J., et al. (2011). Journal of the American Chemical Society, 133(45), 18413--18419. \url{http://doi.org/10.1021/ja207470h} </em>
+</p>
 
-\paragraph{Experimental detection of eigenmode relaxations.} Depending on the situation, there may be problems in experimentally measuring molecular kinetics that give rise the each eigenmode relaxation.  Even if the amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$ of eigenmode $\psi_i^R$ is significant, it may be that a given spectroscopic observable is very insensitive to population changes captured by $\psi_i^R$.  Consider a vector $\chi$ of experimental observables (e.g. solvent-exposure of a fluorophore) whose elements capture the value of the observable for each of the $n$ kinetic states.  In order to measure relaxation of the $i^{th}$ eigenmode, $\chi \cdot \psi_i^R$ must be sufficiently large to be detected.   
+**Experimental detection of eigenmode relaxations.** Depending on the situation, there may be problems in experimentally measuring molecular kinetics that give rise the each eigenmode relaxation.  Even if the amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$ of eigenmode $\psi_i^R$ is significant, it may be that a given spectroscopic observable is very insensitive to population changes captured by $\psi_i^R$.  Consider a vector $\chi$ of experimental observables (e.g. solvent-exposure of a fluorophore) whose elements capture the value of the observable for each of the $n$ kinetic states.  In order to measure relaxation of the $i^{th}$ eigenmode, $\chi \cdot \psi_i^R$ must be sufficiently large to be detected.   
 
-Another case of experimentally ``invisible'' relaxation eigenmodes occurs when the amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$ of the relaxation is small.   The amplitude depends on the initial (out-of-equilibrium) populations, which can be very different to control exactly.   Protein folding kinetic experiments often use a temperature-jump to perturb the equilibrium populations, so that the relaxation back to equilibrium can be observed.  The initial $\mathbf{0}$ in this case is very similar to $\mathbf{p}_{eq}$, which may result in low amplitudes for some relaxations.  Figure \label{fig:beauchamp} shows a calculation of these amplitudes for eigenmodes of a number of small ``two-state'' proteins.  While many eigenmodes may be present, only a few of them have significant amplitude to be detected experimentally.
+Another case of experimentally "invisible" relaxation eigenmodes occurs when the amplitude $[\psi^L_i \cdot  \mathbf{p}(0)]$ of the relaxation is small.   The amplitude depends on the initial (out-of-equilibrium) populations, which can be very different to control exactly.   Protein folding kinetic experiments often use a temperature-jump to perturb the equilibrium populations, so that the relaxation back to equilibrium can be observed.  The initial $\mathbf{0}$ in this case is very similar to $\mathbf{p}_{eq}$, which may result in low amplitudes for some relaxations.  Figure 5 shows a calculation of these amplitudes for eigenmodes of a number of small "two-state" proteins.  While many eigenmodes may be present, only a few of them have significant amplitude to be detected experimentally.
 
-
-\begin{figure}[htbp]
-\includegraphics[width=0.8\textwidth]{beauchamp}
-\caption{\label{fig:beauchamp} Amplitudes of eigenmodes for a kinetic models of a number of small mini-proteins, constructed from  trajectory data generated on the Anton supercomputer by D. E. Shaw Research.  Figure taken from:  Beauchamp, K. A. et al. (2012). \textit{Proceedings of the National Academy of Sciences of the United States of America}, 109(44), 17807--17813. \url{http://doi.org/10.1073/pnas.1201810109}   }
-\end{figure}
-
-
-\newpage
-
-\subsection*{Discrete-time Markov models}
+<p align="center">
+<img src="https://user-images.githubusercontent.com/123431/234600135-7ee28985-857c-43dc-ac3b-ab4920163d47.png" width="600">
+<br><em>Figure 5. Amplitudes of eigenmodes for a kinetic models of a number of small mini-proteins, constructed from  trajectory data generated on the Anton supercomputer by D. E. Shaw Research.  Figure taken from:  Beauchamp, K. A. et al. (2012). Proceedings of the National Academy of Sciences of the United States of America, 109(44), 17807--17813. \url{http://doi.org/10.1073/pnas.1201810109}  </em>
+<p>
 
 
-A Markov model describes population changes in discrete time intervals, using a \textit{transition matrix} $\mathbf{T}^{(\tau)}$, whose elements $T_{ji}$ are probability of transitioning from state $i$ to state $j$ in some time $\tau$.  The time evolution of $\mathbf{p}(t)$ can thus be obtained by iterated multiplication:
+# Relation between Discrete-time Markov models and the master equation}
 
-$$\mathbf{p}(t+\tau) = \mathbf{T}^{(\tau)}\mathbf{p}(t)$$
+## Discrete-time Markov models
 
-From a practical standpoint, transition probabilities $T_{ji}$ are much more easily estimated from molecular simulations than rates. This is because with enough simulation trajectories that start from some state $i$, one can simply \textit{count} how many trajectories have reached state $j$ after some time $\tau$.
+A Markov model describes population changes in discrete time intervals, using a *transition matrix* $\mathbf{T}^{(\tau)}$, whose elements $T_{ji}$ are probability of transitioning from state $i$ to state $j$ in some time $\tau$.  The time evolution of $\mathbf{p}(t)$ can thus be obtained by iterated multiplication:
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.4\textwidth]{markov}
-\caption{\label{fig:markov}An example of a discrete-time Markov model}
-\end{center}
-\end{figure}
+$$ \mathbf{p}(t+\tau) = \mathbf{T}^{(\tau)}\mathbf{p}(t) $$
 
+From a practical standpoint, transition probabilities $T_{ji}$ are much more easily estimated from molecular simulations than rates. This is because with enough simulation trajectories that start from some state $i$, one can simply *count* how many trajectories have reached state $j$ after some time $\tau$.
+
+
+
+![markov](https://user-images.githubusercontent.com/123431/234601399-9237c320-a96b-43c6-8f09-1601437c0fe9.png)
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/123431/234601399-9237c320-a96b-43c6-8f09-1601437c0fe9.png" width="400">
+<br><em>Figure 6. An example of a discrete-time Markov model </em>
+<p>
 
 \subsection*{What is the relationship between $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$?}
 
