@@ -6,9 +6,11 @@
 * [Relation between Discrete-time Markov models and the master equation](#relation-between-discrete-time-markov-models-and-the-master-equation)
     * [Discrete-time Markov models](#discrete-time-markov-models)
     * [The relationship between the transition matrix and rate matrix](#the-relationship-between-the-transition-matrix-and-rate-matrix) 
+* [References](#References)
 * [Appendix](#Appendix)
     * [Left and Right Eigenvectors](#left-and-right-eigenvectors)
     * [Using left and right eigenvectors in the master equation solution](#using-left-and-right-eigenvectors-in-the-master-equation-solution)
+
 
 
 ***
@@ -315,6 +317,25 @@ $$ \lambda_i = \log(\mu_i)/\tau$$
 Useful quantities to define are the so-called **implied timescales** of each eigenmode relaxation, $\tau_i = -1/\lambda_i$.  We can compute this directly from the discrete-time transition matrix, using
 
 $$ \boxed{ \tau_i = \frac{\tau}{-\ln(\mu_i)}  } $$
+
+
+
+# References
+
+**A master-equation approach to protein folding kinetics using a toy lattice model**
+> Ozkan, S. Banu, Ken A. Dill, and Ivet Bahar. “Computing the Transition State Populations in Simple Protein Models.” Biopolymers 68, no. 1 (January 2003): 35–46. https://doi.org/10.1002/bip.10280.
+
+**Coarse-grain master-equation approaches to protein folding kinetics from simulations**
+
+> Buchete, Nicolae-Viorel, and Gerhard Hummer. “Coarse Master Equations for Peptide Folding Dynamics †.” The Journal of Physical Chemistry B 112, no. 19 (May 2008): 6057–69. https://doi.org/10.1021/jp0761665.
+
+> Swope, William C., Jed W. Pitera, and Frank Suits. “Describing Protein Folding Kinetics by Molecular Dynamics Simulations. 1. Theory †.” The Journal of Physical Chemistry B 108, no. 21 (May 2004): 6571–81. https://doi.org/10.1021/jp037421y.
+
+
+
+
+
+
 
 # Appendix
 
