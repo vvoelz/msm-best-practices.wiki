@@ -1,6 +1,13 @@
 Below are described some mathematical concepts behind MSMs, highlighting specific vocabulary that is useful to understanding how they work. 
 
-Much of the theory behind MSM was developed in the applied math community (specifically by [Christof Schütte](https://www.zib.de/members/schuette) at the Zuse Institute in Berlin ([ZIB](https://www.zib.de/)). For those of us without a math background, these papers can be hard to digest because of all the formal definitions and use of Theorems, Propositions, Proofs, Lemmas, etc.
+Much of the theory behind MSM was developed in the applied math community (specifically by [Christof Schütte](https://www.zib.de/members/schuette) at the Zuse Institute in Berlin ([ZIB](https://www.zib.de/)), and the Frank Noé group at Freie Universität Berlin (http://www.mi.fu-berlin.de/en/math/groups/ai4s). For those of us without a math background, these papers can be hard to digest because of all the formal definitions and use of Theorems, Propositions, Proofs, Lemmas, etc.
+
+This material is organized into three main sections:
+
+* [[Discrete-time Markov processes]]
+* [[The Continuous-time Master Equation]]
+* [[The Variational Approach to Conformational Dynamics]]
+
 
 # Discrete-time Markov processes
 
