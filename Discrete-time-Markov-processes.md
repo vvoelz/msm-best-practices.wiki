@@ -1,5 +1,3 @@
-# Discrete-time Markov processes
-
 A Markov process is a dynamical process that is **[stochastic](https://en.wikipedia.org/wiki/Stochastic_process)**, which means it has some element of random chance.  A dynamical process that is **Markovian** is one where the future state of a system depends *only* on the current state of the system, and not on the past history of system.   Such processes are named after Russian mathematician [Andrey Markov](https://en.wikipedia.org/wiki/Andrey_Markov).  You might also hear the phrase "[Markov chain](https://en.wikipedia.org/wiki/Markov_chain)", or "Markov jump process" -- these are essentially interchangeable.
 
 A good example of a Markov process is a board game, like Monopoly, where you roll the dice to determine which space on the board to travel next.  The "time" in the game is *discrete* -- it progresses in discrete steps with each roll of the dice.  
@@ -19,7 +17,7 @@ Even though this game is very simple, there are some interesting non-trivial que
 
 We *could* answer these questions by considering the time-average of states visited, as time goes to infinity.  But perhaps a more useful approach would be to consider an *ensemble* of players, all playing this game at the same time.  If 100% of the players start in state 1, then in the next time step 60% will remain there, and 40% will move to state 2.
 
-## Stochastic matrices
+# Stochastic matrices
 
 To describe the population flow over time, we can use a **transition matrix**, which we will call **T**:
 
@@ -65,7 +63,7 @@ In general, if we have *N* states, the Markov process can be described by an *N*
 Any transition matrix that describes a Markov
 
 
-### IMPORTANT NOTE ABOUT NOMENCLATURE!
+## IMPORTANT NOTE ABOUT NOMENCLATURE!
 
 An annoying thing about standard matrix notation for stochastic matrices is that elements of matrices are denoted *T*<sub>*ij*</sub>, where *i* is the row index, and *j* is the column index.  This means that *T*<sub>*ij*</sub> is the probability of transitioning from state *j* to *i*, which is confusing.  When written in papers (including ours), you will often see something like "elements *T*<sub>*ji*</sub> are the probabilities of transitioning from state *i* to *j*".
 
@@ -80,7 +78,7 @@ In this scheme, **p**<sup>*T*</sup> is a (1 x *N*) *row* vector (i.e. the transp
 
 This nomenclature issue may seem trivial, but it has real consequences when you are trying to deal with transition matrices in python packages like PyEMMA or MSMBuilder.  To avoid confusion, these packages store the transition matrix where `T[i][j]` is the probability of transitioning from state *i* to *j*.  If you are interested in knowing the left and right eigenvectors of **T** (see below), you need to know what convention the program is using!
 
-### Properties of Stochastic Matrices
+## Properties of Stochastic Matrices
 
 Stochastic matrices have some particular properties:
 
@@ -125,7 +123,7 @@ Since |λ<sub>*i*</sub>| < 1 for *i* = 2, 3, ... *N*, as *n* &#8594; &#8734; all
 \mathbf{T}\mathbf{\pi} = \mathbf{\pi} -->
 <img src="https://render.githubusercontent.com/render/math?math=%5Cmathbf%7BT%7D%5Cmathbf%7B%5Cpi%7D%20%3D%20%5Cmathbf%7B%5Cpi%7D">
 
-### Detailed balance 
+## Detailed balance 
 
 Finally, in order for a stochastic matrix to properly describe molecular kinetics, it must obey **detailed balance**.  Detailed balance is the consequence of **microscopic reversibility**.   In statistical mechanics, the the number of microscopic transitions from any state *i* to any state *j* must be the same in both directions at equilibrium.  In the context of the simple two-state Markov jump game described above, detailed balance says that the number of jumps from state 1 to state 2 must be the same as the number of jumps from state 2 to state 1.   This is obvious if we think about a single player, whose time-averaged behavior reflects the ensemble average -- the number of jumps has to be the same in both directions.  Similarly, statistical mechanics says that a protein molecule in solution, if given enough time, will visit all possible conformational states.   A protein in solution will continually fold and unfold stochastically, but the number of folding events must be equal to the number of unfolding events.
 
@@ -154,7 +152,7 @@ In this Markov jump process, the net flow of population proceeds in the counter-
 Non-equilibrium Markov processes are interesting entities in and of themselves, which arise when describing molecular systems which generate entropy (i.s. dissipate heat), say, when a molecule is a constant fluid flow. There has been some interesting work done on this recently by Knoch and Speck (see References).
 
 
-## Graphs and Networks
+# Graphs and Networks
 
 [Graph Theory](https://en.wikipedia.org/wiki/Graph_theory) uses another set of mathematical concepts you should be aware of.  A **graph** is defined as a collection of **nodes** (sometimes called *vertices* or *points*), where pairs of nodes are connected by **edges** (or links).  There is a whole taxonomy of different kinds of graph structures that can exist, with MSMs being a small subset of these.
 
