@@ -6,12 +6,12 @@
 * [Relation between Discrete-time Markov models and the master equation](#relation-between-discrete-time-markov-models-and-the-master-equation)
     * [Discrete-time Markov models](#discrete-time-markov-models)
     * [The relationship between the transition matrix and rate matrix](#the-relationship-between-the-transition-matrix-and-rate-matrix) 
-    * $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors
-* Appendix
-    * Left and Right Eigenvectors
-    * Using left and right eigenvectors in the master equation solution
-***
+* [Appendix](#Appendix)
+    * [Left and Right Eigenvectors](#left-and-right-eigenvectors)
+    * [Using left and right eigenvectors in the master equation solution](#using-left-and-right-eigenvectors-in-the-master-equation-solution)
 
+
+***
 
 
 # The Chemical Master Equation
@@ -296,7 +296,7 @@ Therefore,
 $$ \mathbf{T}^{(\tau)} = \exp(\mathbf{K}\tau) $$
 
 
-## $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors
+### $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors
 
 If we write the matrix exponential as an Euler series, we can easily see that $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors.  
 
