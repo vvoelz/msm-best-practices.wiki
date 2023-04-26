@@ -229,11 +229,11 @@ Another case of experimentally "invisible" relaxation eigenmodes occurs when the
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/123431/234600135-7ee28985-857c-43dc-ac3b-ab4920163d47.png" width="600">
-<br><em>Figure 5. Amplitudes of eigenmodes for a kinetic models of a number of small mini-proteins, constructed from  trajectory data generated on the Anton supercomputer by D. E. Shaw Research.  Figure taken from:  Beauchamp, K. A. et al. (2012). Proceedings of the National Academy of Sciences of the United States of America, 109(44), 17807--17813. \url{http://doi.org/10.1073/pnas.1201810109}  </em>
+<br><em>Figure 5. Amplitudes of eigenmodes for a kinetic models of a number of small mini-proteins, constructed from  trajectory data generated on the Anton supercomputer by D. E. Shaw Research.  Figure taken from:  Beauchamp, K. A. et al. (2012). Proceedings of the National Academy of Sciences of the United States of America, 109(44), 17807--17813. http://doi.org/10.1073/pnas.1201810109</em>
 <p>
 
 
-# Relation between Discrete-time Markov models and the master equation}
+# Relation between Discrete-time Markov models and the master equation
 
 ## Discrete-time Markov models
 
@@ -243,101 +243,101 @@ $$ \mathbf{p}(t+\tau) = \mathbf{T}^{(\tau)}\mathbf{p}(t) $$
 
 From a practical standpoint, transition probabilities $T_{ji}$ are much more easily estimated from molecular simulations than rates. This is because with enough simulation trajectories that start from some state $i$, one can simply *count* how many trajectories have reached state $j$ after some time $\tau$.
 
-
-
-![markov](https://user-images.githubusercontent.com/123431/234601399-9237c320-a96b-43c6-8f09-1601437c0fe9.png)
-
 <p align="center">
 <img src="https://user-images.githubusercontent.com/123431/234601399-9237c320-a96b-43c6-8f09-1601437c0fe9.png" width="400">
 <br><em>Figure 6. An example of a discrete-time Markov model </em>
 <p>
 
-\subsection*{What is the relationship between $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$?}
+## What is the relationship between $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$? ##
 
 Consider the time-evolution of populations according to the master equation $\frac{d}{dt}\mathbf{p}(t) = \mathbf{K} \mathbf{p}$. After some small time interval $\delta t << \tau$ has elapsed, the populations have changed by
-$$\delta \mathbf{p} = \mathbf{K}\mathbf{p}(t) \delta t$$
+
+$$ \delta \mathbf{p} = \mathbf{K}\mathbf{p}(t) \delta t $$
+
 so that 
-$$\mathbf{p}(t+\delta t) = \mathbf{p}(t) + \delta \mathbf{p} = (\mathbf{1} + \mathbf{K} \delta t)\mathbf{p}(t)$$
+
+$$ \mathbf{p}(t+\delta t) = \mathbf{p}(t) + \delta \mathbf{p} = (\mathbf{1} + \mathbf{K} \delta t)\mathbf{p}(t) $$
 
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.6\textwidth]{tau-chopped}
-\caption{\label{fig:tau-chopped}}
-\end{center}
-\end{figure}
+<p align="center">
+<img src="https://user-images.githubusercontent.com/123431/234604421-621aaf62-7cc8-4eed-9641-1aa300534b0f.png" width="400">
+<br><em>Figure 6</em>
+<p>
+
 
 If the time window $\tau$ is divided up into $N$  small intervals (such that $N \delta t = \tau$), iteration of the above  yields
 
-$$\mathbf{p}(t+N\delta t) = (\mathbf{1} + \mathbf{K} \delta t)^N\mathbf{p}(t)$$
+$$ \mathbf{p}(t+N\delta t) = (\mathbf{1} + \mathbf{K} \delta t)^N\mathbf{p}(t) $$
 
 Taking the limit where $N \rightarrow \infty$ and $\delta t \rightarrow 0$, we get
 
-$$\mathbf{p}(t+\tau) = \lim_{N \rightarrow \infty} (\mathbf{1} + \mathbf{K} \frac{\tau}{N})^N\mathbf{p}(t) = \exp(\mathbf{K}\tau)\mathbf{p}(t)$$
+$$ \mathbf{p}(t+\tau) = \lim_{N \rightarrow \infty} (\mathbf{1} + \mathbf{K} \frac{\tau}{N})^N\mathbf{p}(t) = \exp(\mathbf{K}\tau)\mathbf{p}(t) $$
 
 Therefore,
-$$\mathbf{T}^{(\tau)} = \exp(\mathbf{K}\tau)$$
+
+$$ \mathbf{T}^{(\tau)} = \exp(\mathbf{K}\tau) $$
 
 
-
-\subsection*{$\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors }
+## $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors
 
 If we write the matrix exponential as an Euler series, we can easily see that $\mathbf{T}^{(\tau)}$ and $\mathbf{K}$ share eigenvectors.  
 
-$$\mathbf{T}^{(\tau)}\psi_i^R = \exp(\mathbf{K}\tau) \psi_i^R$$
-$$= [1 + \mathbf{K}\tau + \frac{1}{2!}\mathbf{K}^2\tau^2 + \frac{1}{3!}\mathbf{K}^3\tau^3 + ...] \psi_i^R$$
-$$= [1 + \lambda_n\tau + \frac{1}{2!}\lambda_i^2\tau^2 + \frac{1}{3!}\lambda_i^3\tau^3 + ...]  \psi_i^R$$
-$$ \mathbf{T}^{(\tau)} \psi_i^R = \exp(\lambda_i \tau) \psi_i^R$$
-Apparently, the eigenvalues of $ \mathbf{T}^{(\tau)}$, $\mu_i$, are $\exp(\lambda_i \tau)$.  \textbf{This means we can get information about the timescales of the continuous-time dynamics (i.e. $\lambda_i$) directly through the discrete-time transition matrix}:
+$$ \mathbf{T}^{(\tau)}\psi_i^R = \exp(\mathbf{K}\tau) \psi_i^R $$
+
+$$ = [1 + \mathbf{K}\tau + \frac{1}{2!}\mathbf{K}^2\tau^2 + \frac{1}{3!}\mathbf{K}^3\tau^3 + ...] \psi_i^R $$
+
+$$ = [1 + \lambda_n\tau + \frac{1}{2!}\lambda_i^2\tau^2 + \frac{1}{3!}\lambda_i^3\tau^3 + ...]  \psi_i^R $$
+
+$$ \mathbf{T}^{(\tau)} \psi_i^R = \exp(\lambda_i \tau) \psi_i^R $$
+
+Apparently, the eigenvalues of $ \mathbf{T}^{(\tau)}$, $\mu_i$, are $\exp(\lambda_i \tau)$.  **This means we can get information about the timescales of the continuous-time dynamics (i.e. $\lambda_i$) directly through the discrete-time transition matrix**:
+
 $$ \lambda_i = \log(\mu_i)/\tau$$
 
-Useful quantities to define are the so-called \textbf{implied timescales} of each eigenmode relaxation, $\tau_i = -1/\lambda_i$.  We can compute this directly from the discrete-time transition matrix, using
+Useful quantities to define are the so-called **implied timescales** of each eigenmode relaxation, $\tau_i = -1/\lambda_i$.  We can compute this directly from the discrete-time transition matrix, using
 
-\begin{center}
-$\boxed{ \tau_i = \frac{\tau}{-\log(\mu_i)}  }$
-\end{center}
+$$ \boxed{ \tau_i = \frac{\tau}{-\ln(\mu_i)}  } $$
 
+# Appendix
 
-\section*{Appendix: Left and Right Eigenvectors}
+## Left and Right Eigenvectors
 
-The eigenvectors $\psi$ referred to in linear algebra are usually \textit{right} eigenvectors:
-\[
-\mathbf{K} \psi^R = \lambda \psi^R
-\]
-The \textit{left} eigenvectors are defined by
-\[
-\psi_i^L \mathbf{K} = \lambda_i \psi_i^L
-\]
+The eigenvectors $\psi$ referred to in linear algebra are usually *right* eigenvectors:
+
+$$ \mathbf{K} \psi^R = \lambda \psi^R $$
+
+The *left* eigenvectors are defined by
+
+$$ \psi_i^L \mathbf{K} = \lambda_i \psi_i^L $$
+
 In the above expression they multiply the matrix as row vectors.   The left and the right eigenvectors are related through the transpose of $\mathbf{K}$, as you can verify in the exercise below:
 
-\paragraph{Exercise.}  Show that the left eigenvectors are the right eigenvectors of $\mathbf{K}^T$ and vice versa.  \textit{Hint:} Take the transpose of both sides of the equation $\mathbf{K} \psi^R = \lambda \psi^R$.  Recall that by the definition of matrix multiplication,  $(\mathbf{ABC})^T = \mathbf{C}^T\mathbf{B}^T\mathbf{A}^T.$ 
+> **Exercise.**  Show that the left eigenvectors are the right eigenvectors of $\mathbf{K}^T$ and vice versa.  *Hint:* Take the transpose of both sides of the equation $\mathbf{K} \psi^R = \lambda \psi^R$.  Recall that by the definition of matrix multiplication,  $(\mathbf{ABC})^T = \mathbf{C}^T\mathbf{B}^T\mathbf{A}^T.$ 
 
-\vskip 0.6 cm
 
 Now, consider $\mathbf{V}$ as the matrix whose columns are right eigenvectors $\psi^R_i$ of $\mathbf{K}$.  Since $\mathbf{V}^{-1}\mathbf{KV} = \mathbf{\Lambda}$ is a diagonal matrix, it must be equal to its own transpose:
-\[
-\mathbf{V}^{-1}\mathbf{KV} = (\mathbf{V}^{-1}\mathbf{KV})^T = \mathbf{V}^T\mathbf{K}^T (\mathbf{V}^{-1})^T
-\]
-The last term implies that $(\mathbf{V}^{-1})^T$  has the \textit{left} eigenvectors $\psi_i^L$ as its column vectors.  In other words, $\mathbf{V}^{-1}$ is a matrix whose \textit{rows} are the left eigenvectors $\psi_i^L$.   
+
+$$ \mathbf{V}^{-1}\mathbf{KV} = (\mathbf{V}^{-1}\mathbf{KV})^T = \mathbf{V}^T\mathbf{K}^T (\mathbf{V}^{-1})^T $$
+
+The last term implies that $(\mathbf{V}^{-1})^T$  has the *left* eigenvectors $\psi_i^L$ as its column vectors.  In other words, $\mathbf{V}^{-1}$ is a matrix whose *rows* are the left eigenvectors $\psi_i^L$.   
 
 Since $\mathbf{V}^{-1} \mathbf{V} = \mathbf{1}$, this also means that left and right eigenvectors must obey $\psi_i^L \cdot \psi_j^R = \delta_{ij}$).  Each set of $\psi_i^L$ or $\psi_i^R$ are not in general orthonormal, but through normalization, the products of left and right eigenvector can always be made to equal 1 (when $i=j$) or 0 ($i \neq j$). In the case that the matrix $\mathbf{K}$ is symmetric (i.e. $\mathbf{K}^T = \mathbf{K}$), the left and right are equal to each other, and there is a single set of orthonormal eigenvectors.
 
-\subsection*{Using left and right eigenvectors in the master equation solution}
+## Using left and right eigenvectors in the master equation solution
 
 Recall that in the eigenbasis coordinate system, the solution to the master equation is a column vector $\mathbf{p}'(t)$ whose elements are
-\[
-p_i'(t) = p_i'(0) \exp (\lambda_i t)
-\]
+
+$$ p_i'(t) = p_i'(0) \exp (\lambda_i t) $$
+
 Using $\mathbf{Vp}' = \mathbf{p}$, we can transform back to the original coordinate system:
-\[
-\mathbf{p}(t) = \mathbf{Vp}'(t) = \sum_i \psi_i^R p_i'(0) \exp (\lambda_i t)
-\]
+
+$$ \mathbf{p}(t) = \mathbf{Vp}'(t) = \sum_i \psi_i^R p_i'(0) \exp (\lambda_i t) $$
+
 Next, using $\mathbf{p}' = \mathbf{V}^{-1}\mathbf{p}$, we can get $p_i'(0)$ in terms of the original coordinate system.   Since $\mathbf{V}^{-1}$ is a matrix whose rows are the left eigenvectors, $\psi^L_i$, the $i^{th}$ element of $\mathbf{V}^{-1}\mathbf{p}(0)$ is
-\[
-p_i'(0) = (\psi^L_i)^T\mathbf{p}(0) =  \psi^L_i \cdot \mathbf{p}(0) 
-\]
+
+$$ p_i'(0) = (\psi^L_i)^T\mathbf{p}(0) =  \psi^L_i \cdot \mathbf{p}(0) $$
+
 Thus, the complete solution of the master equation is
-\[
-\mathbf{p}(t) = \sum_i [ \psi^L_i \cdot \mathbf{p}(0)  ] \psi_i^R \exp (\lambda_i t)
-\]
+
+$$ \mathbf{p}(t) = \sum_i [ \psi^L_i \cdot \mathbf{p}(0)  ] \psi_i^R \exp (\lambda_i t) $$
 
