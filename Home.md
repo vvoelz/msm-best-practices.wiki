@@ -21,6 +21,7 @@ JGP - Jason G. Pattis
    - MSM construction: an overview
    - python basics and tricks to make things easier
 2. [[02 Mathematical concepts behind MSMs]] 
+    * [Discrete-time Markov processes](02-Mathematical-concepts-behind-MSMs#Discrete-time-Markov-processes)
 3. [[03 Featurization]]
    * Common choices for folding or conformational change
    * Common choices for binding
