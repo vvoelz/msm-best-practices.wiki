@@ -17,10 +17,11 @@ This last paper by Prinz et al. is an excellent description of what MSMs *are*: 
 
 ## The variational approach to MSMs
 
-In the later 2010s, MSM construction was placed on a firmer theoretical foundation by the development of a **variational principle** that could be used to choose optimal models.     
+In the later 2010s, MSM construction was placed on a firmer theoretical foundation by the development of a **variational principle** that could be used to choose optimal models.   An excellent (and very dense) overview of these developments is described in Brooke Husic's paper:
 
-## Deep learning approaches and MSMs
+> Husic, Brooke E., and Vijay S. Pande. “Markov State Models: From an Art to a Science.” Journal of the American Chemical Society 140, no. 7 (February 21, 2018): 2386–96. https://doi.org/10.1021/jacs.7b12191.
 
+While many different methods were developed in this period, a unifying idea is *dimensionality reduction* to transform trajectory data to a smaller-dimensional space that best captures the essential motions, and preserves as much dynamical information as possible. Optimal transformations can be selected by the variational principle. 
 
 
 
