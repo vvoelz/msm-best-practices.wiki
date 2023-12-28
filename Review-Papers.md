@@ -1,6 +1,6 @@
 ## Early papers on Markov State Model approaches
 
-MSMs came to prominence in the late 2000s -- early 2010's, where the main idea was to use a kinetic network model to describe molecular dynamics as (Markovian) transitions between metastable states.
+MSMs came to prominence in the late 2000s -- early 2010's, where the main idea was to use a kinetic network model to describe molecular dynamics as (Markovian) transitions between metastable states.  [[The Continuous time Master Equation]] provides a framework to analyzing and interpreting these models
 
 > Noé, Frank, and Stefan Fischer. “Transition Networks for Modeling the Kinetics of Conformational Change in Macromolecules.” Current Opinion in Structural Biology 18, no. 2 (April 2008): 154–62. https://doi.org/10.1016/j.sbi.2008.01.008.
 
@@ -21,7 +21,9 @@ In the later 2010s, MSM construction was placed on a firmer theoretical foundati
 
 > Husic, Brooke E., and Vijay S. Pande. “Markov State Models: From an Art to a Science.” Journal of the American Chemical Society 140, no. 7 (February 21, 2018): 2386–96. https://doi.org/10.1021/jacs.7b12191.
 
-While many different methods were developed in this period, a unifying idea is *dimensionality reduction* to transform trajectory data to a smaller-dimensional space that best captures the essential motions, and preserves as much dynamical information as possible. Optimal transformations can be selected by the variational principle. 
+While many different methods were developed in this period, a unifying idea is *dimensionality reduction* to transform trajectory data to a smaller-dimensional space that best captures the essential motions and preserves as much dynamical information as possible. Optimal transformations can be selected by the variational principle. 
+
+With this in mind
 
 
 
