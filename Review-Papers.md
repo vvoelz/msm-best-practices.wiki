@@ -21,9 +21,17 @@ In the later 2010s, MSM construction was placed on a firmer theoretical foundati
 
 > Husic, Brooke E., and Vijay S. Pande. “Markov State Models: From an Art to a Science.” Journal of the American Chemical Society 140, no. 7 (February 21, 2018): 2386–96. https://doi.org/10.1021/jacs.7b12191.
 
-While many different methods were developed in this period, a unifying idea is *dimensionality reduction* to transform trajectory data to a smaller-dimensional space that best captures the essential motions and preserves as much dynamical information as possible. Optimal transformations can be selected by the variational principle. 
+While many different methods were developed in this period, a unifying idea is *dimensionality reduction* to transform trajectory data to a smaller-dimensional space that best captures the essential motions and preserves as much dynamical information as possible. Optimal transformations can be selected by the variational principle.  At first, the variational approach to conformational dynamics (VAC) was used to model reversible dynamics (assuming the data is sampled at equilibrium), but later the more general variational approach to Markov Processes (VAMP) was used to build nonreservable models without this restriction.
 
-With this in mind
+This paper is a good explanation of the VAMP score, and how it can be used to select optimal models:
+
+> Scherer, Martin K., Brooke E. Husic, Moritz Hoffmann, Fabian Paul, Hao Wu, and Frank Noé. “Variational Selection of Features for Molecular Kinetics.” The Journal of Chemical Physics 150, no. 19 (May 21, 2019): 194108. https://doi.org/10.1063/1.5083040.
+
+With this in mind, the entire pipeline of building MSMs can be thought of as a process by which an unsupervised transformation of the input of the data is learned, so as to optimize some objective function (i.e. the VAMP score).   Thus, neural network and deep learning methods became a natural fit for learning these transformations:
+
+> Mardt, Andreas, Luca Pasquali, Hao Wu, and Frank Noé. “VAMPnets for Deep Learning of Molecular Kinetics.” Nature Communications 9, no. 1 (December 2018): 5. https://doi.org/10.1038/s41467-017-02388-1.
+
+
 
 
 
