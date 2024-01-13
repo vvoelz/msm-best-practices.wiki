@@ -25,6 +25,7 @@ Here is Starwing's recommended reading sequence:
 4. Chapter 7 (It provides a better Transition Part Theory than Chapter 6 I think)
 5. Chapter 8 (The application of MSM on protein folding) 
 For another chapter, Chapter 1 can help you to understand what each chapter is about, it can be optional. Chapter 5 is a hard-core very-math estimation, that can be saved for the future, chapter 9 & 10 are about other applications that is not related to Voelz's lab research. 
+
 Be noticed, this book doesn't include the variational approach, TICA, or VAMPnet. 
 
 ## The variational approach to MSMs
