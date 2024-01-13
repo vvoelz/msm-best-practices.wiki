@@ -14,6 +14,18 @@ MSMs came to prominence in the late 2000s -- early 2010's, where the main idea w
 
 This last paper by Prinz et al. is an excellent description of what MSMs *are*: discrete-state approximations to the (true) dynamical propagator.  Unsupervised learning methods (like clustering) can be used to find the definitions of the states.  As with any approximation, however, there is some informational lost (namely, coarse-graining a continuous conformational space into discrete states will lead to an acceleration of dynamic timescales.
 
+If you have a hard time reading the papers above (especially Noe's one), I highly recommend you to start from Bowman's book. Since they have similar content, also I think the book has a better explanation of all the basic concepts in MSM:
+
+> Bowman, G. R., Pande, V. S., & Noé, F. (2014). An introduction to Markov state models and their application to long timescale molecular simulation. Springer Netherlands. https://link.springer.com/book/10.1007/978-94-007-7606-7
+
+Here is Starwing's recommended reading sequence: 
+1. Chapter 2 (concise and clear about all the parts of the MSM)
+2. Chapter 6 (you can learn more about how eigenvector and eigenvalue, however, I think the TPT part is a bit confusing)
+3. Chapters 3 & 4 ( the Markov Model Theory and Estimation and validation of Markov Models)
+4. Chapter 7 (It provides a better Transition Part Theory than Chapter 6 I think)
+5. Chapter 8 (The application of MSM on protein folding) 
+For another chapter, Chapter 1 can help you to understand what each chapter is about, it can be optional. Chapter 5 is a hard-core very-math estimation, that can be saved for the future, chapter 9 & 10 are about other applications that is not related to Voelz's lab research. 
+Be noticed, this book doesn't include the variational approach, TICA, or VAMPnet. 
 
 ## The variational approach to MSMs
 
